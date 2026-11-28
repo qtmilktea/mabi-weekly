@@ -5,149 +5,91 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>瑪奇 Mobile — 每週材料與卷軸計算機</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-sidebar: #0f172a;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --amber: #f59e0b;
+      --amber-dark: #b45309;
+      --amber-bg: #fffbeb;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --rose: #e11d48;
+      --rose-bg: #fff1f2;
+      --indigo: #4338ca;
+    }
+    * { box-sizing: border-box; }
     body {
-      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
-      background-color: #f1f5f9;
-      color: #1e293b;
-      min-height: 100vh;
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
       display: flex;
-      flex-direction: column;
+      min-height: 100vh;
     }
-    @media (min-width: 1024px) {
-      body { flex-direction: row; }
-    }
-    /* Sidebar */
     aside {
-      width: 100%;
-      background-color: #0f172a;
-      color: #f1f5f9;
+      width: 280px;
+      background-color: var(--bg-sidebar);
+      color: #f8fafc;
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
     }
-    @media (min-width: 1024px) {
-      aside {
-        width: 288px;
-        min-height: 100vh;
-        position: sticky;
-        top: 0;
-        height: 100vh;
-      }
-    }
-    .sidebar-header {
-      padding: 24px;
-      border-bottom: 1px solid #1e293b;
-    }
-    .badge-tag {
+    .brand { padding: 24px; border-bottom: 1px solid #1e293b; }
+    .badge-title {
       display: inline-block;
       padding: 2px 10px;
       font-size: 12px;
       font-weight: 600;
-      background-color: rgba(245, 158, 11, 0.2);
+      background: rgba(245, 158, 11, 0.2);
       color: #fcd34d;
-      border-radius: 9999px;
+      border-radius: 999px;
       margin-bottom: 8px;
     }
-    .sidebar-header h1 {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.025em;
-      color: #ffffff;
-    }
-    .sidebar-header p {
-      font-size: 12px;
-      color: #94a3b8;
-      margin-top: 6px;
-      line-height: 1.4;
-    }
-    nav {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .brand h1 { margin: 0; font-size: 19px; font-weight: 700; color: #ffffff; }
+    .brand p { margin: 6px 0 0; font-size: 12px; color: #94a3b8; }
+    nav { padding: 16px; display: flex; flex-direction: column; gap: 6px; }
     .tab-btn {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 12px 16px;
-      border-radius: 12px;
       border: none;
-      text-align: left;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      border-radius: 12px;
       background: transparent;
       color: #cbd5e1;
-      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
     }
-    .tab-btn:hover {
-      background-color: #1e293b;
-    }
-    .tab-btn.active {
-      background-color: #f59e0b;
-      color: #020617;
-      font-weight: 700;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
-    }
-    .tab-badge {
-      font-size: 12px;
-      padding: 2px 8px;
-      border-radius: 9999px;
-      background-color: #1e293b;
-      color: #94a3b8;
-    }
-    .tab-btn.active .tab-badge {
-      background-color: rgba(15, 23, 42, 0.2);
-      color: #020617;
-      font-weight: 700;
-    }
-    .sidebar-footer {
-      padding: 20px;
-      border-top: 1px solid #1e293b;
-      font-size: 12px;
-      color: #94a3b8;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .sidebar-stat {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .sidebar-stat-val {
-      font-weight: 700;
-      color: #fbbf24;
-    }
-    .sidebar-hint {
-      font-size: 11px;
-      color: #64748b;
-      padding-top: 4px;
-      line-height: 1.4;
-    }
-
-    /* Main Area */
-    .main-wrapper {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-    header.topbar {
-      background-color: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
+    .tab-btn:hover { background: #1e293b; }
+    .tab-btn.active { background: var(--amber); color: #0f172a; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+    .tab-badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.1); }
+    .tab-btn.active .tab-badge { background: rgba(15, 23, 42, 0.15); color: #0f172a; }
+    .sidebar-footer { padding: 20px; border-top: 1px solid #1e293b; font-size: 12px; color: #94a3b8; }
+    .stat-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .stat-val { font-weight: 700; color: #fbbf24; }
+    .main-wrap { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
       padding: 16px 24px;
       position: sticky;
       top: 0;
       z-index: 20;
-      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
-    .topbar-inner {
+    .header-inner {
       max-width: 1280px;
       margin: 0 auto;
       display: flex;
@@ -156,213 +98,110 @@
       justify-content: space-between;
       gap: 16px;
     }
-    .char-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .char-label {
-      font-size: 14px;
-      font-weight: 700;
-      color: #334155;
-    }
-    .char-selector {
-      display: inline-flex;
-      border-radius: 8px;
-      background-color: #f1f5f9;
-      padding: 4px;
-      border: 1px solid #e2e8f0;
-    }
+    .char-group { display: flex; align-items: center; gap: 12px; }
+    .char-selector { display: inline-flex; background: #f1f5f9; padding: 4px; border-radius: 8px; border: 1px solid var(--border); }
     .char-btn {
       padding: 6px 16px;
-      border-radius: 6px;
       border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: #475569;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
-      background: transparent;
-      color: #475569;
-      font-family: inherit;
+      transition: all 0.15s;
     }
-    .char-btn:hover { color: #0f172a; }
-    .char-btn.active {
-      background-color: #ffffff;
-      color: #d97706;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-    }
-    .action-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
+    .char-btn.active { background: #ffffff; color: #d97706; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+    .action-group { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn-action {
       padding: 8px 14px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-family: inherit;
+      transition: all 0.15s;
     }
-    .btn-uncheck {
-      background-color: #ecfdf5;
-      color: #047857;
-      border: 1px solid #a7f3d0;
-    }
-    .btn-uncheck:hover { background-color: #d1fae5; }
-    .btn-clear {
-      background-color: #fff1f2;
-      color: #be123c;
-      border: 1px solid #fecdd3;
-    }
-    .btn-clear:hover { background-color: #ffe4e6; }
-
-    main {
-      flex: 1;
-      padding: 24px;
-      max-width: 1280px;
-      width: 100%;
-      margin: 0 auto;
-    }
-    .tab-panel { display: none; flex-direction: column; gap: 16px; }
-    .tab-panel.active { display: flex; }
-
-    .card-header {
-      background-color: #ffffff;
+    .btn-uncheck { background: var(--emerald-bg); color: #047857; border: 1px solid #a7f3d0; }
+    .btn-uncheck:hover { background: #d1fae5; }
+    .btn-clear { background: var(--rose-bg); color: #be123c; border: 1px solid #fecdd3; }
+    .btn-clear:hover { background: #ffe4e6; }
+    main { flex: 1; padding: 24px; max-width: 1280px; width: 100%; margin: 0 auto; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .info-card {
+      background: var(--bg-card);
       padding: 20px;
       border-radius: 12px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
-    .card-header h2 {
-      font-size: 18px;
-      font-weight: 700;
-      color: #0f172a;
-    }
-    .card-header p {
+    .info-card h2 { margin: 0; font-size: 17px; color: #0f172a; }
+    .info-card p { margin: 4px 0 0; font-size: 13px; color: var(--text-muted); }
+    .pill-note {
       font-size: 13px;
-      color: #64748b;
-      margin-top: 4px;
-    }
-    .info-pill {
-      font-size: 13px;
-      background-color: #fffbeb;
+      background: var(--amber-bg);
       color: #92400e;
       padding: 8px 14px;
       border-radius: 8px;
       border: 1px solid #fde68a;
       font-weight: 500;
     }
-    .gold-summary-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background-color: #fffbeb;
-      border: 1px solid #fde68a;
-      padding: 10px 16px;
-      border-radius: 12px;
-    }
-    .gold-summary-label { font-size: 14px; font-weight: 600; color: #78350f; }
-    .gold-summary-val { font-size: 20px; font-weight: 800; color: #d97706; }
-
-    .table-card {
-      background-color: #ffffff;
-      border-radius: 12px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-      overflow-x: auto;
-    }
-    table {
-      width: 100%;
-      font-size: 14px;
-      text-align: left;
-      border-collapse: collapse;
-    }
-    thead {
-      background-color: #f8fafc;
-      border-bottom: 1px solid #e2e8f0;
-      color: #334155;
-    }
-    th {
-      padding: 14px 16px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    td {
-      padding: 12px 16px;
-      border-bottom: 1px solid #f1f5f9;
-      vertical-align: middle;
-    }
-    tbody tr:hover { background-color: #f8fafc; }
+    .table-card { background: var(--bg-card); border-radius: 12px; border: 1px solid var(--border); overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+    thead { background: #f8fafc; border-bottom: 1px solid var(--border); color: #334155; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid #f1f5f9; }
+    th { font-weight: 700; white-space: nowrap; }
+    tr:hover { background-color: #f8fafc; }
     .text-center { text-align: center; }
     .text-right { text-align: right; }
-    .bg-amber-th { background-color: rgba(254, 243, 199, 0.7); }
-    .bg-amber-td { background-color: rgba(254, 243, 199, 0.35); }
-    .font-bold { font-weight: 700; }
-    .font-extrabold { font-weight: 800; }
-    .text-slate-500 { color: #64748b; }
-    .text-slate-600 { color: #475569; }
-    .text-slate-900 { color: #0f172a; }
-    .text-amber-600 { color: #d97706; }
-    .text-amber-700 { color: #b45309; }
-    .text-rose-600 { color: #e11d48; }
-    .text-emerald-600 { color: #059669; }
-    .text-indigo-700 { color: #4338ca; }
-    .text-xs { font-size: 12px; }
-
+    .bg-stock { background-color: rgba(254, 243, 199, 0.55); }
+    .char-col-th { color: #047857; background-color: rgba(236, 253, 245, 0.7); }
     input[type="number"] {
-      width: 88px;
-      padding: 5px 10px;
+      width: 78px;
+      padding: 5px 8px;
       text-align: right;
-      font-weight: 700;
+      font-weight: 600;
       font-size: 14px;
-      background-color: #fef3c7;
+      background: #fef3c7;
       border: 1px solid #fcd34d;
       border-radius: 6px;
-      color: #0f172a;
-      font-family: inherit;
+      color: #1e293b;
     }
-    input[type="number"]:focus {
-      outline: none;
-      border-color: #f59e0b;
-      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
-    }
-    input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      accent-color: #059669;
-      cursor: pointer;
-    }
-    .completed-row {
-      background-color: #f0fdf4 !important;
-      color: #94a3b8;
-    }
+    input[type="number"]:focus { outline: none; border-color: #f59e0b; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25); }
+    input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--emerald); cursor: pointer; }
+    .completed-row { background-color: #f0fdf4 !important; color: #9ca3af; }
     .completed-row td { text-decoration: line-through; }
-    .completed-row td.no-strike,
-    .completed-row td.no-strike * { text-decoration: none !important; }
+    .completed-row td.no-strike, .completed-row td.no-strike * { text-decoration: none !important; }
+    .highlight-char { font-weight: 800; color: #d97706; }
+    .lack-pos { font-weight: 800; color: var(--rose); }
+    .lack-zero { font-weight: 800; color: var(--emerald); }
+    .note-text { font-size: 12px; color: var(--text-muted); }
+    @media (max-width: 900px) {
+      body { flex-direction: column; }
+      aside { width: 100%; height: auto; position: static; }
+      nav { flex-direction: row; overflow-x: auto; }
+      .tab-btn { white-space: nowrap; width: auto; }
+    }
   </style>
 </head>
 <body>
 
   <aside>
     <div>
-      <div class="sidebar-header">
-        <span class="badge-tag">Mabinogi Mobile</span>
+      <div class="brand">
+        <span class="badge-title">Mabinogi Mobile</span>
         <h1>每週材料與卷軸計算機</h1>
-        <p>支援 1~3 角色切換、加工連動扣減與瀏覽器自動存檔</p>
+        <p>支援 1~3 角色分開打勾、加工連動扣減與自動存檔</p>
       </div>
-
-      <nav id="nav-tabs">
+      <nav>
         <button data-tab="craft" class="tab-btn active">
           <span>⚔️ 製作卷軸材料總表</span>
           <span class="tab-badge">14</span>
@@ -385,189 +224,113 @@
         </button>
       </nav>
     </div>
-
     <div class="sidebar-footer">
-      <div class="sidebar-stat">
+      <div class="stat-row">
         <span>目前設定角色數：</span>
-        <span id="sidebar-char-label" class="sidebar-stat-val">2 角色</span>
+        <span id="sidebar-char-label" class="stat-val">2 角色</span>
       </div>
-      <div class="sidebar-stat">
+      <div class="stat-row">
         <span>採集卷軸總花費：</span>
-        <span id="sidebar-gold-label" class="sidebar-stat-val">0 G</span>
+        <span id="sidebar-gold-label" class="stat-val">0 G</span>
       </div>
-      <p class="sidebar-hint">輸入的庫存與勾選進度會自動儲存在瀏覽器中，每週可使用右上角按鈕一鍵重置。</p>
+      <p style="font-size:11px; color:#64748b; margin-top:8px;">資料自動儲存於瀏覽器，每週可使用右上角按鈕一鍵重置。</p>
     </div>
   </aside>
 
-  <div class="main-wrapper">
-    <header class="topbar">
-      <div class="topbar-inner">
+  <div class="main-wrap">
+    <header>
+      <div class="header-inner">
         <div class="char-group">
-          <span class="char-label">計算角色數：</span>
-          <div class="char-selector" id="char-selector">
+          <span style="font-size:14px; font-weight:700;">計算角色數：</span>
+          <div class="char-selector">
             <button data-chars="1" class="char-btn">1 角色</button>
             <button data-chars="2" class="char-btn active">2 角色</button>
             <button data-chars="3" class="char-btn">3 角色</button>
           </div>
         </div>
-
         <div class="action-group">
-          <button id="btn-uncheck-all" class="btn-action btn-uncheck">
-            <span>☑️</span> 一鍵取消所有打勾
-          </button>
-          <button id="btn-clear-stock" class="btn-action btn-clear">
-            <span>🧹</span> 一鍵清空所有庫存輸入
-          </button>
+          <button id="btn-uncheck-all" class="btn-action btn-uncheck">☑️ 一鍵取消所有打勾</button>
+          <button id="btn-clear-stock" class="btn-action btn-clear">🧹 一鍵清空所有庫存輸入</button>
         </div>
       </div>
     </header>
 
     <main>
-      <!-- 1. 製作卷軸材料總表 -->
       <section id="tab-craft" class="tab-panel active">
-        <div class="card-header">
+        <div class="info-card">
           <div>
             <h2>每週製作卷軸材料總表（已排除未開放之班克爾武器）</h2>
-            <p>黃底「現有庫存」填入倉庫數量，系統自動計算「目前尚缺」並即時扣減「底層原料拆解表」。</p>
+            <p>黃底「現有庫存」填入倉庫數量，系統自動計算「尚缺」並即時扣減「底層原料拆解表」；可依角色分開打勾確認。</p>
           </div>
-          <div class="info-pill">
-            加工連動：鋼錠、皮革+、木材+、合金鋼錠、高級皮革、高級布料、布料+
-          </div>
+          <div class="pill-note">加工連動：鋼錠、皮革+、木材+、合金鋼錠、高級皮革、高級布料、布料+</div>
         </div>
-
         <div class="table-card">
           <table>
-            <thead>
-              <tr>
-                <th class="text-center" style="width: 64px;">完成</th>
-                <th style="width: 112px;">材料分類</th>
-                <th style="width: 144px;">材料名稱</th>
-                <th class="text-right" style="width: 88px;">1角色</th>
-                <th class="text-right" style="width: 88px;">2角色</th>
-                <th class="text-right" style="width: 88px;">3角色</th>
-                <th class="text-center bg-amber-th" style="width: 124px;">現有庫存</th>
-                <th class="text-right text-rose-600" style="width: 104px;">目前尚缺</th>
-                <th>主要用途 / 備註</th>
-              </tr>
-            </thead>
+            <thead><tr id="thead-craft-row"></tr></thead>
             <tbody id="tbody-craft"></tbody>
           </table>
         </div>
       </section>
 
-      <!-- 2. 料理卷軸食材總表 -->
       <section id="tab-cook" class="tab-panel">
-        <div class="card-header">
+        <div class="info-card">
           <div>
             <h2>每週料理卷軸食材總表（每角各買 3 張、已移除蒸蛤蜊）</h2>
             <p>每角買 3 張 = 15 份；2 角色各 30 份，3 角色各 45 份（含煎蛋、蘋果汁、美乃滋炒肉、烤整顆馬鈴薯）。</p>
           </div>
-          <div class="info-pill">
-            加工連動：填入「美乃滋」庫存會自動扣減底層的雞蛋、食用油與醋
-          </div>
+          <div class="pill-note">加工連動：填入「美乃滋」庫存會自動扣減底層的雞蛋、食用油與醋</div>
         </div>
-
         <div class="table-card">
           <table>
-            <thead>
-              <tr>
-                <th class="text-center" style="width: 64px;">完成</th>
-                <th style="width: 112px;">食材分類</th>
-                <th style="width: 144px;">食材名稱</th>
-                <th class="text-right" style="width: 88px;">1角色</th>
-                <th class="text-right" style="width: 88px;">2角色</th>
-                <th class="text-right" style="width: 88px;">3角色</th>
-                <th class="text-center bg-amber-th" style="width: 124px;">現有庫存</th>
-                <th class="text-right text-rose-600" style="width: 104px;">目前尚缺</th>
-                <th>主要取得來源</th>
-              </tr>
-            </thead>
+            <thead><tr id="thead-cook-row"></tr></thead>
             <tbody id="tbody-cook"></tbody>
           </table>
         </div>
       </section>
 
-      <!-- 3. 底層採集與商店原料拆解表 -->
       <section id="tab-raw" class="tab-panel">
-        <div class="card-header">
+        <div class="info-card">
           <div>
             <h2>底層採集與商店原料拆解表（與前兩頁成品庫存動態連動）</h2>
             <p>加工公式以遊戲「每 1 次加工產出 3 個成品」精算；填入前兩頁「成品庫存」後，本頁「換算尚需(扣成品)」會自動扣減！</p>
           </div>
         </div>
-
         <div class="table-card">
           <table>
-            <thead>
-              <tr>
-                <th class="text-center" style="width: 64px;">完成</th>
-                <th style="width: 112px;">原料來源</th>
-                <th style="width: 160px;">底層原料名稱</th>
-                <th class="text-right" style="width: 96px;">滿配需求</th>
-                <th class="text-right text-indigo-700" style="width: 156px;">換算尚需(扣成品)</th>
-                <th class="text-center bg-amber-th" style="width: 124px;">底層現有庫存</th>
-                <th class="text-right text-rose-600" style="width: 112px;">最終尚缺</th>
-                <th>連動扣減明細</th>
-              </tr>
-            </thead>
+            <thead><tr id="thead-raw-row"></tr></thead>
             <tbody id="tbody-raw"></tbody>
           </table>
         </div>
       </section>
 
-      <!-- 4. 18項採集卷軸與金幣統計 -->
       <section id="tab-scrolls" class="tab-panel">
-        <div class="card-header">
+        <div class="info-card">
           <div>
-            <h2>18 項採集／採礦卷軸清單與金幣統計</h2>
-            <p>黃底「單角購買張數」預設可購買之 13 項各買滿 3 張（售完 5 項設為 0），修改張數會自動重算總花費。</p>
+            <h2>採集／採礦卷軸清單、單張採集數量與金幣統計（18項）</h2>
+            <p>依目前選擇的角色數模式顯示對應的購買張數、採集總數與各角色獨立打勾確認（單張採集數量為 10 個）。</p>
           </div>
-          <div class="gold-summary-box">
-            <span class="gold-summary-label">總計金幣花費：</span>
-            <span id="scrolls-total-gold" class="gold-summary-val">0 G</span>
+          <div class="pill-note" style="font-size:15px; font-weight:700;">
+            目前角色數總花費：<span id="scrolls-total-gold" style="color:#d97706; font-size:18px;">0 G</span>
           </div>
         </div>
-
         <div class="table-card">
           <table>
-            <thead>
-              <tr>
-                <th class="text-center" style="width: 64px;">完成</th>
-                <th style="width: 112px;">對應城鎮</th>
-                <th class="text-right" style="width: 96px;">單張價格</th>
-                <th style="width: 192px;">採集卷軸名稱</th>
-                <th class="text-center bg-amber-th" style="width: 136px;">單角購買張數</th>
-                <th class="text-right" style="width: 104px;">總張數</th>
-                <th class="text-right text-amber-700" style="width: 124px;">小計金幣</th>
-                <th>生活技能 / 採集地點</th>
-              </tr>
-            </thead>
+            <thead><tr id="thead-scrolls-row"></tr></thead>
             <tbody id="tbody-scrolls"></tbody>
           </table>
         </div>
       </section>
 
-      <!-- 5. 皮革與布料無痛囤積路線 -->
       <section id="tab-route" class="tab-panel">
-        <div class="card-header">
+        <div class="info-card">
           <div>
             <h2>巴哈攻略推薦「皮革與布料無痛囤積路線」</h2>
             <p>透過每日 NPC 兌換與雜貨店限購，輕鬆滿足每週多角色的生皮與皮革+需求。</p>
           </div>
         </div>
-
         <div class="table-card">
           <table>
-            <thead>
-              <tr>
-                <th class="text-center" style="width: 64px;">完成</th>
-                <th style="width: 112px;">週期</th>
-                <th style="width: 184px;">地點 / NPC</th>
-                <th>兌換或購買方式</th>
-                <th class="text-indigo-700" style="width: 192px;">2 角色每週總產出</th>
-                <th class="text-emerald-700" style="width: 192px;">3 角色每週總產出</th>
-              </tr>
-            </thead>
+            <thead><tr id="thead-route-row"></tr></thead>
             <tbody id="tbody-route"></tbody>
           </table>
         </div>
@@ -623,24 +386,24 @@ const RAW_DATA = [
 ];
 
 const SCROLLS_DATA = [
-  { id: 's1', town: '堤爾克那', price: 300, name: '採集卷軸：蜘蛛絲', loc: '紡織 / 堤爾克那蜘蛛群', defQty: 3 },
-  { id: 's2', town: '堤爾克那', price: 300, name: '採集卷軸：羊毛', loc: '剪羊毛 / 堤爾克那牧場', defQty: 3 },
-  { id: 's3', town: '堤爾克那', price: 300, name: '採集卷軸：血紅藥草', loc: '藥草採集 / 堤爾克那野外', defQty: 3 },
-  { id: 's4', town: '堤爾克那', price: 300, name: '採集卷軸：小麥', loc: '農作物採集 / 堤爾克那農田', defQty: 3 },
-  { id: 's5', town: '堤爾克那', price: 300, name: '採集卷軸：馬鈴薯', loc: '農作物採集 / 堤爾克那農田', defQty: 3 },
-  { id: 's6', town: '杜巴頓', price: 480, name: '採集卷軸：咻咻蘑菇', loc: '藥草採集 / 杜巴頓周邊', defQty: 3 },
-  { id: 's7', town: '杜巴頓', price: 480, name: '採集卷軸：牛奶', loc: '擠牛奶 / 杜巴頓乳牛', defQty: 3 },
-  { id: 's8', town: '杜巴頓', price: 480, name: '採礦卷軸：鐵礦石', loc: '採礦 / 礦山與地下城', defQty: 3 },
-  { id: 's9', town: '杜巴頓', price: 480, name: '採集卷軸：玉米', loc: '農作物採集 / 杜巴頓農田', defQty: 0 },
-  { id: 's10', town: '杜巴頓', price: 480, name: '採集卷軸：洋蔥', loc: '農作物採集 / 杜巴頓農田', defQty: 0 },
-  { id: 's11', town: '庫漢', price: 900, name: '採集卷軸：箭花', loc: '藥草採集 / 庫漢野外', defQty: 3 },
-  { id: 's12', town: '庫漢', price: 900, name: '採集卷軸：雞蛋', loc: '採集 / 雞舍鳥巢', defQty: 3 },
-  { id: 's13', town: '庫漢', price: 900, name: '採集卷軸：高級原木+', loc: '伐木 / 庫漢高級樹林', defQty: 3 },
-  { id: 's14', town: '庫漢', price: 900, name: '採集卷軸：貝類', loc: '採集 / 庫漢海邊', defQty: 0 },
-  { id: 's15', town: '艾明馬夏', price: 1000, name: '採集卷軸：稻米', loc: '農作物採集 / 艾明馬夏農田', defQty: 3 },
-  { id: 's16', town: '艾明馬夏', price: 1000, name: '採集卷軸：南瓜', loc: '農作物採集 / 艾明馬夏農田', defQty: 3 },
-  { id: 's17', town: '艾明馬夏', price: 1000, name: '採集卷軸：黃豆', loc: '農作物採集 / 艾明馬夏農田', defQty: 0 },
-  { id: 's18', town: '艾明馬夏', price: 1000, name: '採集卷軸：防風草', loc: '農作物採集 / 艾明馬夏農田', defQty: 0 }
+  { id: 's1', town: '堤爾克那', price: 300, name: '採集卷軸：蜘蛛絲', yieldPerScroll: 10, defQty: 3 },
+  { id: 's2', town: '堤爾克那', price: 300, name: '採集卷軸：羊毛', yieldPerScroll: 10, defQty: 3 },
+  { id: 's3', town: '堤爾克那', price: 300, name: '採集卷軸：血紅藥草', yieldPerScroll: 10, defQty: 3 },
+  { id: 's4', town: '堤爾克那', price: 300, name: '採集卷軸：小麥', yieldPerScroll: 10, defQty: 3 },
+  { id: 's5', town: '堤爾克那', price: 300, name: '採集卷軸：馬鈴薯', yieldPerScroll: 10, defQty: 3 },
+  { id: 's6', town: '杜巴頓', price: 480, name: '採集卷軸：咻咻蘑菇', yieldPerScroll: 10, defQty: 3 },
+  { id: 's7', town: '杜巴頓', price: 480, name: '採集卷軸：牛奶', yieldPerScroll: 10, defQty: 3 },
+  { id: 's8', town: '杜巴頓', price: 480, name: '採礦卷軸：鐵礦石', yieldPerScroll: 10, defQty: 3 },
+  { id: 's9', town: '杜巴頓', price: 480, name: '採集卷軸：玉米', yieldPerScroll: 10, defQty: 3 },
+  { id: 's10', town: '杜巴頓', price: 480, name: '採集卷軸：洋蔥', yieldPerScroll: 10, defQty: 3 },
+  { id: 's11', town: '庫漢', price: 900, name: '採集卷軸：箭花', yieldPerScroll: 10, defQty: 3 },
+  { id: 's12', town: '庫漢', price: 900, name: '採集卷軸：雞蛋', yieldPerScroll: 10, defQty: 3 },
+  { id: 's13', town: '庫漢', price: 900, name: '採集卷軸：高級原木+', yieldPerScroll: 10, defQty: 3 },
+  { id: 's14', town: '庫漢', price: 900, name: '採集卷軸：貝類', yieldPerScroll: 10, defQty: 3 },
+  { id: 's15', town: '艾明馬夏', price: 1000, name: '採集卷軸：稻米', yieldPerScroll: 10, defQty: 3 },
+  { id: 's16', town: '艾明馬夏', price: 1000, name: '採集卷軸：南瓜', yieldPerScroll: 10, defQty: 3 },
+  { id: 's17', town: '艾明馬夏', price: 1000, name: '採集卷軸：黃豆', yieldPerScroll: 10, defQty: 3 },
+  { id: 's18', town: '艾明馬夏', price: 1000, name: '採集卷軸：防風草', yieldPerScroll: 10, defQty: 3 }
 ];
 
 const ROUTE_DATA = [
@@ -650,14 +413,8 @@ const ROUTE_DATA = [
   { id: 'rt4', period: '每日兌換', npc: '杜巴頓 — 格莉娜 & 卡利克斯', method: '每天用 4 個「鮮奶油」換 1 個蘋果奶茶；每 2 個奶茶找卡利克斯換 10 個「皮革+」', out2: '皮革+ ×70 個 / 週（已遠超28個需求）', out3: '皮革+ ×105 個 / 週（已遠超42個需求）' }
 ];
 
-const STORAGE_KEY = 'mabi_mobile_weekly_tracker_v2';
-let state = {
-  chars: 2,
-  activeTab: 'craft',
-  stock: {},
-  checked: {},
-  scrollQty: {}
-};
+const STORAGE_KEY = 'mabi_mobile_weekly_tracker_final';
+let state = { chars: 2, activeTab: 'craft', stock: {}, checked: {}, scrollQty: {} };
 
 function loadState() {
   try {
@@ -670,75 +427,113 @@ function loadState() {
 }
 
 function saveState() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch (e) {}
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
 }
 
 function getStock(id) {
   return Math.max(0, parseInt(state.stock[id] || 0, 10));
 }
 
+function buildCheckHeaders(c) {
+  if (c === 1) return `<th class="text-center char-col-th">完成</th>`;
+  let html = '';
+  for (let i = 1; i <= c; i++) {
+    html += `<th class="text-center char-col-th">角色${i}</th>`;
+  }
+  return html;
+}
+
+function buildCheckCells(itemId, c) {
+  let allChecked = true;
+  let html = '';
+  for (let i = 1; i <= c; i++) {
+    const key = `${itemId}_c${i}`;
+    const isChecked = !!state.checked[key];
+    if (!isChecked) allChecked = false;
+    html += `<td class="text-center no-strike"><input type="checkbox" data-check="${key}" ${isChecked ? 'checked' : ''}></td>`;
+  }
+  return { html, allChecked };
+}
+
 function renderAll() {
-  const cIdx = state.chars - 1;
-  document.getElementById('sidebar-char-label').textContent = `${state.chars} 角色`;
+  const c = state.chars;
+  const cIdx = c - 1;
+  const charLabel = c === 1 ? '單角' : `${c}角`;
+  const checkHeaders = buildCheckHeaders(c);
+
+  document.getElementById('sidebar-char-label').textContent = `${c} 角色`;
 
   document.querySelectorAll('.char-btn').forEach(btn => {
-    const isSelected = parseInt(btn.dataset.chars, 10) === state.chars;
-    btn.classList.toggle('active', isSelected);
+    btn.classList.toggle('active', parseInt(btn.dataset.chars, 10) === c);
   });
 
-  // 1. 製作卷軸
+  // 1. 製作卷軸材料
+  document.getElementById('thead-craft-row').innerHTML = `
+    ${checkHeaders}
+    <th>材料分類</th>
+    <th>材料名稱</th>
+    <th class="text-right">${c}角色需求</th>
+    <th class="text-center bg-stock">現有庫存</th>
+    <th class="text-right" style="color:var(--rose);">目前尚缺</th>
+    <th>主要用途 / 備註</th>
+  `;
   document.getElementById('tbody-craft').innerHTML = CRAFT_DATA.map(item => {
     const req = item.req[cIdx];
     const stk = getStock(item.id);
     const lack = Math.max(0, req - stk);
-    const isDone = !!state.checked[item.id];
+    const chk = buildCheckCells(item.id, c);
     return `
-      <tr class="${isDone ? 'completed-row' : ''}">
-        <td class="text-center no-strike">
-          <input type="checkbox" data-check="${item.id}" ${isDone ? 'checked' : ''}>
-        </td>
-        <td class="text-slate-500">${item.cat}</td>
-        <td class="font-bold text-slate-900">${item.name}</td>
-        <td class="text-right ${state.chars === 1 ? 'font-bold text-amber-600' : ''}">${item.req[0]}</td>
-        <td class="text-right ${state.chars === 2 ? 'font-bold text-amber-600' : ''}">${item.req[1]}</td>
-        <td class="text-right ${state.chars === 3 ? 'font-bold text-amber-600' : ''}">${item.req[2]}</td>
-        <td class="text-center bg-amber-td no-strike">
-          <input type="number" min="0" data-stock="${item.id}" value="${stk}">
-        </td>
-        <td class="text-right font-extrabold ${lack > 0 ? 'text-rose-600' : 'text-emerald-600'}">${lack}</td>
-        <td class="text-xs text-slate-500">${item.note}</td>
+      <tr class="${chk.allChecked ? 'completed-row' : ''}">
+        ${chk.html}
+        <td style="color:var(--text-muted);">${item.cat}</td>
+        <td style="font-weight:700;">${item.name}</td>
+        <td class="text-right highlight-char">${req}</td>
+        <td class="text-center bg-stock no-strike"><input type="number" min="0" data-stock="${item.id}" value="${stk}"></td>
+        <td class="text-right ${lack > 0 ? 'lack-pos' : 'lack-zero'}">${lack}</td>
+        <td class="note-text">${item.note}</td>
       </tr>
     `;
   }).join('');
 
-  // 2. 料理卷軸
+  // 2. 料理卷軸食材
+  document.getElementById('thead-cook-row').innerHTML = `
+    ${checkHeaders}
+    <th>食材分類</th>
+    <th>食材名稱</th>
+    <th class="text-right">${c}角色需求</th>
+    <th class="text-center bg-stock">現有庫存</th>
+    <th class="text-right" style="color:var(--rose);">目前尚缺</th>
+    <th>主要取得來源</th>
+  `;
   document.getElementById('tbody-cook').innerHTML = COOK_DATA.map(item => {
     const req = item.req[cIdx];
     const stk = getStock(item.id);
     const lack = Math.max(0, req - stk);
-    const isDone = !!state.checked[item.id];
+    const chk = buildCheckCells(item.id, c);
     return `
-      <tr class="${isDone ? 'completed-row' : ''}">
-        <td class="text-center no-strike">
-          <input type="checkbox" data-check="${item.id}" ${isDone ? 'checked' : ''}>
-        </td>
-        <td class="text-slate-500">${item.cat}</td>
-        <td class="font-bold text-slate-900">${item.name}</td>
-        <td class="text-right ${state.chars === 1 ? 'font-bold text-amber-600' : ''}">${item.req[0]}</td>
-        <td class="text-right ${state.chars === 2 ? 'font-bold text-amber-600' : ''}">${item.req[1]}</td>
-        <td class="text-right ${state.chars === 3 ? 'font-bold text-amber-600' : ''}">${item.req[2]}</td>
-        <td class="text-center bg-amber-td no-strike">
-          <input type="number" min="0" data-stock="${item.id}" value="${stk}">
-        </td>
-        <td class="text-right font-extrabold ${lack > 0 ? 'text-rose-600' : 'text-emerald-600'}">${lack}</td>
-        <td class="text-xs text-slate-500">${item.note}</td>
+      <tr class="${chk.allChecked ? 'completed-row' : ''}">
+        ${chk.html}
+        <td style="color:var(--text-muted);">${item.cat}</td>
+        <td style="font-weight:700;">${item.name}</td>
+        <td class="text-right highlight-char">${req}</td>
+        <td class="text-center bg-stock no-strike"><input type="number" min="0" data-stock="${item.id}" value="${stk}"></td>
+        <td class="text-right ${lack > 0 ? 'lack-pos' : 'lack-zero'}">${lack}</td>
+        <td class="note-text">${item.note}</td>
       </tr>
     `;
   }).join('');
 
-  // 3. 底層原料拆解 (加工連動公式)
+  // 3. 底層原料拆解
+  document.getElementById('thead-raw-row').innerHTML = `
+    ${checkHeaders}
+    <th>原料來源</th>
+    <th>底層原料名稱</th>
+    <th class="text-right">${c}角色滿配需求</th>
+    <th class="text-right" style="color:var(--indigo);">換算尚需(扣成品)</th>
+    <th class="text-center bg-stock">底層現有庫存</th>
+    <th class="text-right" style="color:var(--rose);">最終尚缺</th>
+    <th>連動扣減明細</th>
+  `;
   document.getElementById('tbody-raw').innerHTML = RAW_DATA.map(item => {
     const baseReq = item.req[cIdx];
     let savedRaw = 0;
@@ -753,67 +548,105 @@ function renderAll() {
     const adjustedNeed = Math.max(0, baseReq - savedRaw);
     const rawStk = getStock(item.id);
     const finalLack = Math.max(0, adjustedNeed - rawStk);
-    const isDone = !!state.checked[item.id];
+    const chk = buildCheckCells(item.id, c);
     return `
-      <tr class="${isDone ? 'completed-row' : ''}">
-        <td class="text-center no-strike">
-          <input type="checkbox" data-check="${item.id}" ${isDone ? 'checked' : ''}>
-        </td>
-        <td class="text-slate-500">${item.src}</td>
-        <td class="font-bold text-slate-900">${item.name}</td>
-        <td class="text-right text-slate-600">${baseReq}</td>
-        <td class="text-right font-bold text-indigo-700">${adjustedNeed} ${savedRaw > 0 ? `<span class="text-xs text-emerald-600">(-${savedRaw})</span>` : ''}</td>
-        <td class="text-center bg-amber-td no-strike">
-          <input type="number" min="0" data-stock="${item.id}" value="${rawStk}">
-        </td>
-        <td class="text-right font-extrabold ${finalLack > 0 ? 'text-rose-600' : 'text-emerald-600'}">${finalLack}</td>
-        <td class="text-xs text-slate-500">${item.desc}</td>
+      <tr class="${chk.allChecked ? 'completed-row' : ''}">
+        ${chk.html}
+        <td style="color:var(--text-muted);">${item.src}</td>
+        <td style="font-weight:700;">${item.name}</td>
+        <td class="text-right">${baseReq}</td>
+        <td class="text-right" style="font-weight:700; color:var(--indigo);">${adjustedNeed} ${savedRaw > 0 ? `<span style="font-size:12px; color:var(--emerald);">(-${savedRaw})</span>` : ''}</td>
+        <td class="text-center bg-stock no-strike"><input type="number" min="0" data-stock="${item.id}" value="${rawStk}"></td>
+        <td class="text-right ${finalLack > 0 ? 'lack-pos' : 'lack-zero'}">${finalLack}</td>
+        <td class="note-text">${item.desc}</td>
       </tr>
     `;
   }).join('');
 
-  // 4. 採集卷軸與金幣
+  // 4. 採集卷軸
+  const theadScrolls = document.getElementById('thead-scrolls-row');
+  if (c === 1) {
+    theadScrolls.innerHTML = `
+      ${checkHeaders}
+      <th>對應城鎮</th>
+      <th>卷軸名稱</th>
+      <th class="text-right">單張採集數量</th>
+      <th class="text-center bg-stock">單角購買張數</th>
+      <th class="text-right">單角採集總數</th>
+      <th class="text-right" style="color:var(--amber-dark);">小計金幣</th>
+    `;
+  } else {
+    theadScrolls.innerHTML = `
+      ${checkHeaders}
+      <th>對應城鎮</th>
+      <th>卷軸名稱</th>
+      <th class="text-right">單張採集數量</th>
+      <th class="text-center bg-stock">單角購買張數</th>
+      <th class="text-right">${charLabel}購買張數</th>
+      <th class="text-right">${charLabel}採集總數</th>
+      <th class="text-right" style="color:var(--amber-dark);">小計金幣</th>
+    `;
+  }
+
   let totalGold = 0;
   document.getElementById('tbody-scrolls').innerHTML = SCROLLS_DATA.map(item => {
-    const qty = Math.max(0, parseInt(state.scrollQty[item.id] ?? item.defQty, 10));
-    const totalCount = qty * state.chars;
-    const subGold = totalCount * item.price;
+    const q1 = Math.max(0, parseInt(state.scrollQty[item.id] ?? item.defQty, 10));
+    const totalScrolls = q1 * c;
+    const totalYield = totalScrolls * item.yieldPerScroll;
+    const subGold = totalScrolls * item.price;
     totalGold += subGold;
-    const isDone = !!state.checked[item.id];
-    return `
-      <tr class="${isDone ? 'completed-row' : ''}">
-        <td class="text-center no-strike">
-          <input type="checkbox" data-check="${item.id}" ${isDone ? 'checked' : ''}>
-        </td>
-        <td class="text-slate-600 font-bold">${item.town}</td>
-        <td class="text-right text-slate-600">${item.price.toLocaleString()} G</td>
-        <td class="font-bold text-slate-900">${item.name}</td>
-        <td class="text-center bg-amber-td no-strike">
-          <input type="number" min="0" max="10" data-scroll="${item.id}" value="${qty}">
-        </td>
-        <td class="text-right font-bold">${totalCount} 張</td>
-        <td class="text-right font-bold text-amber-700">${subGold.toLocaleString()} G</td>
-        <td class="text-xs text-slate-500">${item.loc}</td>
-      </tr>
-    `;
+    const chk = buildCheckCells(item.id, c);
+
+    if (c === 1) {
+      return `
+        <tr class="${chk.allChecked ? 'completed-row' : ''}">
+          ${chk.html}
+          <td style="font-weight:500;">${item.town}</td>
+          <td style="font-weight:700;">${item.name}</td>
+          <td class="text-right">${item.yieldPerScroll}</td>
+          <td class="text-center bg-stock no-strike"><input type="number" min="0" max="10" data-scroll="${item.id}" value="${q1}"></td>
+          <td class="text-right highlight-char">${totalYield}</td>
+          <td class="text-right" style="font-weight:700; color:var(--amber-dark);">${subGold.toLocaleString()} G</td>
+        </tr>
+      `;
+    } else {
+      return `
+        <tr class="${chk.allChecked ? 'completed-row' : ''}">
+          ${chk.html}
+          <td style="font-weight:500;">${item.town}</td>
+          <td style="font-weight:700;">${item.name}</td>
+          <td class="text-right">${item.yieldPerScroll}</td>
+          <td class="text-center bg-stock no-strike"><input type="number" min="0" max="10" data-scroll="${item.id}" value="${q1}"></td>
+          <td class="text-right" style="font-weight:600;">${totalScrolls}</td>
+          <td class="text-right highlight-char">${totalYield}</td>
+          <td class="text-right" style="font-weight:700; color:var(--amber-dark);">${subGold.toLocaleString()} G</td>
+        </tr>
+      `;
+    }
   }).join('');
 
-  document.getElementById('scrolls-total-gold').textContent = `${totalGold.toLocaleString()} G`;
-  document.getElementById('sidebar-gold-label').textContent = `${totalGold.toLocaleString()} G`;
+  document.getElementById('scrolls-total-gold').textContent = totalGold.toLocaleString() + ' G';
+  document.getElementById('sidebar-gold-label').textContent = totalGold.toLocaleString() + ' G';
 
   // 5. 無痛囤積路線
+  document.getElementById('thead-route-row').innerHTML = `
+    ${checkHeaders}
+    <th>週期</th>
+    <th>地點 / NPC</th>
+    <th>兌換或購買方式</th>
+    <th style="color:var(--indigo);">2 角色每週總產出</th>
+    <th style="color:var(--emerald);">3 角色每週總產出</th>
+  `;
   document.getElementById('tbody-route').innerHTML = ROUTE_DATA.map(item => {
-    const isDone = !!state.checked[item.id];
+    const chk = buildCheckCells(item.id, c);
     return `
-      <tr class="${isDone ? 'completed-row' : ''}">
-        <td class="text-center no-strike">
-          <input type="checkbox" data-check="${item.id}" ${isDone ? 'checked' : ''}>
-        </td>
-        <td class="font-bold text-amber-700">${item.period}</td>
-        <td class="font-bold text-slate-900">${item.npc}</td>
-        <td class="text-slate-600">${item.method}</td>
-        <td class="font-bold text-indigo-700">${item.out2}</td>
-        <td class="font-bold text-emerald-700">${item.out3}</td>
+      <tr class="${chk.allChecked ? 'completed-row' : ''}">
+        ${chk.html}
+        <td style="font-weight:700; color:var(--amber-dark);">${item.period}</td>
+        <td style="font-weight:700;">${item.npc}</td>
+        <td>${item.method}</td>
+        <td style="font-weight:600; color:var(--indigo);">${item.out2}</td>
+        <td style="font-weight:600; color:var(--emerald);">${item.out3}</td>
       </tr>
     `;
   }).join('');
@@ -829,7 +662,6 @@ function bindDynamicEvents() {
       renderAll();
     };
   });
-
   document.querySelectorAll('input[data-scroll]').forEach(inp => {
     inp.onchange = (e) => {
       state.scrollQty[e.target.dataset.scroll] = Math.max(0, parseInt(e.target.value || 0, 10));
@@ -837,7 +669,6 @@ function bindDynamicEvents() {
       renderAll();
     };
   });
-
   document.querySelectorAll('input[data-check]').forEach(chk => {
     chk.onchange = (e) => {
       state.checked[e.target.dataset.check] = e.target.checked;
@@ -852,7 +683,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     const target = btn.dataset.tab;
     state.activeTab = target;
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    document.getElementById(`tab-${target}`).classList.add('active');
+    document.getElementById('tab-' + target).classList.add('active');
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === target));
     saveState();
   };
