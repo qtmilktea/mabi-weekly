@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>瑪奇 Mobile — 每週材料與卷軸計算機</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    @media (min-width: 1024px) {
+      body { flex-direction: row; }
+    }
+    /* Sidebar */
+    aside {
+      width: 100%;
+      background-color: #0f172a;
+      color: #f1f5f9;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    @media (min-width: 1024px) {
+      aside {
+        width: 288px;
+        min-height: 100vh;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+      }
+    }
+    .sidebar-header {
+      padding: 24px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .badge-tag {
+      display: inline-block;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      border-radius: 9999px;
+      margin-bottom: 8px;
+    }
+    .sidebar-header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.025em;
+      color: #ffffff;
+    }
+    .sidebar-header p {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+    nav {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tab-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: none;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: transparent;
+      color: #cbd5e1;
+      font-family: inherit;
+    }
+    .tab-btn:hover {
+      background-color: #1e293b;
+    }
+    .tab-btn.active {
+      background-color: #f59e0b;
+      color: #020617;
+      font-weight: 700;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    }
+    .tab-badge {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background-color: #1e293b;
+      color: #94a3b8;
+    }
+    .tab-btn.active .tab-badge {
+      background-color: rgba(15, 23, 42, 0.2);
+      color: #020617;
+      font-weight: 700;
+    }
+    .sidebar-footer {
+      padding: 20px;
+      border-top: 1px solid #1e293b;
+      font-size: 12px;
+      color: #94a3b8;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sidebar-stat {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sidebar-stat-val {
+      font-weight: 700;
+      color: #fbbf24;
+    }
+    .sidebar-hint {
+      font-size: 11px;
+      color: #64748b;
+      padding-top: 4px;
+      line-height: 1.4;
+    }
+
+    /* Main Area */
+    .main-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    header.topbar {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .char-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .char-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #334155;
+    }
+    .char-selector {
+      display: inline-flex;
+      border-radius: 8px;
+      background-color: #f1f5f9;
+      padding: 4px;
+      border: 1px solid #e2e8f0;
+    }
+    .char-btn {
+      padding: 6px 16px;
+      border-radius: 6px;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+    }
+    .char-btn:hover { color: #0f172a; }
+    .char-btn.active {
+      background-color: #ffffff;
+      color: #d97706;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-action {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+    .btn-uncheck {
+      background-color: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+    .btn-uncheck:hover { background-color: #d1fae5; }
+    .btn-clear {
+      background-color: #fff1f2;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+    }
+    .btn-clear:hover { background-color: #ffe4e6; }
+
+    main {
+      flex: 1;
+      padding: 24px;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .tab-panel { display: none; flex-direction: column; gap: 16px; }
+    .tab-panel.active { display: flex; }
+
+    .card-header {
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .card-header h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .card-header p {
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    .info-pill {
+      font-size: 13px;
+      background-color: #fffbeb;
+      color: #92400e;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #fde68a;
+      font-weight: 500;
+    }
+    .gold-summary-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background-color: #fffbeb;
+      border: 1px solid #fde68a;
+      padding: 10px 16px;
+      border-radius: 12px;
+    }
+    .gold-summary-label { font-size: 14px; font-weight: 600; color: #78350f; }
+    .gold-summary-val { font-size: 20px; font-weight: 800; color: #d97706; }
+
+    .table-card {
+      background-color: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      font-size: 14px;
+      text-align: left;
+      border-collapse: collapse;
+    }
+    thead {
+      background-color: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      color: #334155;
+    }
+    th {
+      padding: 14px 16px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+    tbody tr:hover { background-color: #f8fafc; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .bg-amber-th { background-color: rgba(254, 243, 199, 0.7); }
+    .bg-amber-td { background-color: rgba(254, 243, 199, 0.35); }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-900 { color: #0f172a; }
+    .text-amber-600 { color: #d97706; }
+    .text-amber-700 { color: #b45309; }
+    .text-rose-600 { color: #e11d48; }
+    .text-emerald-600 { color: #059669; }
+    .text-indigo-700 { color: #4338ca; }
+    .text-xs { font-size: 12px; }
+
+    input[type="number"] {
+      width: 88px;
+      padding: 5px 10px;
+      text-align: right;
+      font-weight: 700;
+      font-size: 14px;
+      background-color: #fef3c7;
+      border: 1px solid #fcd34d;
+      border-radius: 6px;
+      color: #0f172a;
+      font-family: inherit;
+    }
+    input[type="number"]:focus {
+      outline: none;
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+    }
+    input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: #059669;
+      cursor: pointer;
+    }
+    .completed-row {
+      background-color: #f0fdf4 !important;
+      color: #94a3b8;
+    }
+    .completed-row td { text-decoration: line-through; }
+    .completed-row td.no-strike,
+    .completed-row td.no-strike * { text-decoration: none !important; }
+  </style>
+</head>
+<body>
+
+  <aside>
+    <div>
+      <div class="sidebar-header">
+        <span class="badge-tag">Mabinogi Mobile</span>
+        <h1>每週材料與卷軸計算機</h1>
+        <p>支援 1~3 角色切換、加工連動扣減與瀏覽器自動存檔</p>
+      </div>
+
+      <nav id="nav-tabs">
+        <button data-tab="craft" class="tab-btn active">
+          <span>⚔️ 製作卷軸材料總表</span>
+          <span class="tab-badge">14</span>
+        </button>
+        <button data-tab="cook" class="tab-btn">
+          <span>🍳 料理卷軸食材總表</span>
+          <span class="tab-badge">10</span>
+        </button>
+        <button data-tab="raw" class="tab-btn">
+          <span>⛏️ 底層原料拆解 (連動)</span>
+          <span class="tab-badge">13</span>
+        </button>
+        <button data-tab="scrolls" class="tab-btn">
+          <span>📜 18項採集卷軸與金幣</span>
+          <span class="tab-badge">18</span>
+        </button>
+        <button data-tab="route" class="tab-btn">
+          <span>🗺️ 皮革與布料無痛囤積</span>
+          <span class="tab-badge">攻略</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-stat">
+        <span>目前設定角色數：</span>
+        <span id="sidebar-char-label" class="sidebar-stat-val">2 角色</span>
+      </div>
+      <div class="sidebar-stat">
+        <span>採集卷軸總花費：</span>
+        <span id="sidebar-gold-label" class="sidebar-stat-val">0 G</span>
+      </div>
+      <p class="sidebar-hint">輸入的庫存與勾選進度會自動儲存在瀏覽器中，每週可使用右上角按鈕一鍵重置。</p>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="char-group">
+          <span class="char-label">計算角色數：</span>
+          <div class="char-selector" id="char-selector">
+            <button data-chars="1" class="char-btn">1 角色</button>
+            <button data-chars="2" class="char-btn active">2 角色</button>
+            <button data-chars="3" class="char-btn">3 角色</button>
+          </div>
+        </div>
+
+        <div class="action-group">
+          <button id="btn-uncheck-all" class="btn-action btn-uncheck">
+            <span>☑️</span> 一鍵取消所有打勾
+          </button>
+          <button id="btn-clear-stock" class="btn-action btn-clear">
+            <span>🧹</span> 一鍵清空所有庫存輸入
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. 製作卷軸材料總表 -->
+      <section id="tab-craft" class="tab-panel active">
+        <div class="card-header">
+          <div>
+            <h2>每週製作卷軸材料總表（已排除未開放之班克爾武器）</h2>
+            <p>黃底「現有庫存」填入倉庫數量，系統自動計算「目前尚缺」並即時扣減「底層原料拆解表」。</p>
+          </div>
+          <div class="info-pill">
+            加工連動：鋼錠、皮革+、木材+、合金鋼錠、高級皮革、高級布料、布料+
+          </div>
+        </div>
+
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th class="text-center" style="width: 64px;">完成</th>
+                <th style="width: 112px;">材料分類</th>
+                <th style="width: 144px;">材料名稱</th>
+                <th class="text-right" style="width: 88px;">1角色</th>
+                <th class="text-right" style="width: 88px;">2角色</th>
+                <th class="text-right" style="width: 88px;">3角色</th>
+                <th class="text-center bg-amber-th" style="width: 124px;">現有庫存</th>
+                <th class="text-right text-rose-600" style="width: 104px;">目前尚缺</th>
+                <th>主要用途 / 備註</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-craft"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. 料理卷軸食材總表 -->
+      <section id="tab-cook" class="tab-panel">
+        <div class="card-header">
+          <div>
+            <h2>每週料理卷軸食材總表（每角各買 3 張、已移除蒸蛤蜊）</h2>
+            <p>每角買 3 張 = 15 份；2 角色各 30 份，3 角色各 45 份（含煎蛋、蘋果汁、美乃滋炒肉、烤整顆馬鈴薯）。</p>
+          </div>
+          <div class="info-pill">
+            加工連動：填入「美乃滋」庫存會自動扣減底層的雞蛋、食用油與醋
+          </div>
+        </div>
+
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th class="text-center" style="width: 64px;">完成</th>
+                <th style="width: 112px;">食材分類</th>
+                <th style="width: 144px;">食材名稱</th>
+                <th class="text-right" style="width: 88px;">1角色</th>
+                <th class="text-right" style="width: 88px;">2角色</th>
+                <th class="text-right" style="width: 88px;">3角色</th>
+                <th class="text-center bg-amber-th" style="width: 124px;">現有庫存</th>
+                <th class="text-right text-rose-600" style="width: 104px;">目前尚缺</th>
+                <th>主要取得來源</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-cook"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. 底層採集與商店原料拆解表 -->
+      <section id="tab-raw" class="tab-panel">
+        <div class="card-header">
+          <div>
+            <h2>底層採集與商店原料拆解表（與前兩頁成品庫存動態連動）</h2>
+            <p>加工公式以遊戲「每 1 次加工產出 3 個成品」精算；填入前兩頁「成品庫存」後，本頁「換算尚需(扣成品)」會自動扣減！</p>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th class="text-center" style="width: 64px;">完成</th>
+                <th style="width: 112px;">原料來源</th>
+                <th style="width: 160px;">底層原料名稱</th>
+                <th class="text-right" style="width: 96px;">滿配需求</th>
+                <th class="text-right text-indigo-700" style="width: 156px;">換算尚需(扣成品)</th>
+                <th class="text-center bg-amber-th" style="width: 124px;">底層現有庫存</th>
+                <th class="text-right text-rose-600" style="width: 112px;">最終尚缺</th>
+                <th>連動扣減明細</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-raw"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. 18項採集卷軸與金幣統計 -->
+      <section id="tab-scrolls" class="tab-panel">
+        <div class="card-header">
+          <div>
+            <h2>18 項採集／採礦卷軸清單與金幣統計</h2>
+            <p>黃底「單角購買張數」預設可購買之 13 項各買滿 3 張（售完 5 項設為 0），修改張數會自動重算總花費。</p>
+          </div>
+          <div class="gold-summary-box">
+            <span class="gold-summary-label">總計金幣花費：</span>
+            <span id="scrolls-total-gold" class="gold-summary-val">0 G</span>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th class="text-center" style="width: 64px;">完成</th>
+                <th style="width: 112px;">對應城鎮</th>
+                <th class="text-right" style="width: 96px;">單張價格</th>
+                <th style="width: 192px;">採集卷軸名稱</th>
+                <th class="text-center bg-amber-th" style="width: 136px;">單角購買張數</th>
+                <th class="text-right" style="width: 104px;">總張數</th>
+                <th class="text-right text-amber-700" style="width: 124px;">小計金幣</th>
+                <th>生活技能 / 採集地點</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-scrolls"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. 皮革與布料無痛囤積路線 -->
+      <section id="tab-route" class="tab-panel">
+        <div class="card-header">
+          <div>
+            <h2>巴哈攻略推薦「皮革與布料無痛囤積路線」</h2>
+            <p>透過每日 NPC 兌換與雜貨店限購，輕鬆滿足每週多角色的生皮與皮革+需求。</p>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th class="text-center" style="width: 64px;">完成</th>
+                <th style="width: 112px;">週期</th>
+                <th style="width: 184px;">地點 / NPC</th>
+                <th>兌換或購買方式</th>
+                <th class="text-indigo-700" style="width: 192px;">2 角色每週總產出</th>
+                <th class="text-emerald-700" style="width: 192px;">3 角色每週總產出</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-route"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+<script>
+const CRAFT_DATA = [
+  { id: 'c1', cat: '加工金屬', name: '鋼錠', req: [28, 56, 84], note: '新月佩劍、重型弩、蓮華魔杖、鎖甲靴、厚皮甲靴、厚布鞋、皮甲靴S、戰鬥服鞋S' },
+  { id: 'c2', cat: '加工皮革', name: '皮革+', req: [14, 28, 42], note: '新月佩劍、鎖甲靴、厚皮甲靴、鱗甲靴S' },
+  { id: 'c3', cat: '加工木材', name: '木材+', req: [8, 16, 24], note: '重型弩、蓮華治癒魔杖' },
+  { id: 'c4', cat: '加工金屬', name: '合金鋼錠', req: [6, 12, 18], note: '鱗甲靴S（艾明馬夏）' },
+  { id: 'c5', cat: '加工皮革', name: '高級皮革', req: [6, 12, 18], note: '皮甲靴S（艾明馬夏）' },
+  { id: 'c6', cat: '加工布料', name: '高級布料', req: [6, 12, 18], note: '戰鬥服鞋子S（艾明馬夏）' },
+  { id: 'c7', cat: '加工布料', name: '布料+', req: [4, 8, 12], note: '厚布戰鬥服鞋子（庫漢）' },
+  { id: 'c8', cat: '手工藝耗材', name: '分解的裝備零件', req: [50, 50, 100], note: '魔法榴彈部件（單次產出5個；1或2角色做1次得5個，3角色做2次得10個）' },
+  { id: 'c9', cat: '手工藝耗材', name: '鍊金術碎屑', req: [50, 50, 100], note: '魔法榴彈部件（單次產出5個；1或2角色做1次得5個，3角色做2次得10個）' },
+  { id: 'c10', cat: '採集原石', name: '石塊', req: [30, 60, 90], note: '專業營火套組（堤爾克那，每角需3組）' },
+  { id: 'c11', cat: '採集木材', name: '樹枝', req: [15, 30, 45], note: '專業營火套組（堤爾克那，每角需3組）' },
+  { id: 'c12', cat: '採集木材', name: '高級原木+', req: [12, 24, 36], note: '專業營火套組（堤爾克那，每角需3組）' },
+  { id: 'c13', cat: '採集藥草', name: '魔力藥草', req: [10, 10, 20], note: '魔法榴彈部件（單次產出5個）' },
+  { id: 'c14', cat: '副本/煉金', name: '峽谷的魔力石', req: [1, 1, 2], note: '魔法榴彈部件（單次產出5個）' }
+];
+
+const COOK_DATA = [
+  { id: 'k1', cat: '採集／狩獵', name: '蘋果', req: [60, 120, 180], note: '敲擊蘋果樹（蘋果汁用）' },
+  { id: 'k2', cat: '採集／狩獵', name: '肉', req: [60, 120, 180], note: '狩獵場刷取（美乃滋炒肉用）' },
+  { id: 'k3', cat: '採集／狩獵', name: '馬鈴薯', req: [60, 120, 180], note: '杜巴頓採集（烤整顆馬鈴薯用）' },
+  { id: 'k4', cat: '通用採集', name: '藥草', req: [60, 120, 180], note: '野外拔草（蘋果汁、烤整顆馬鈴薯共用）' },
+  { id: 'k5', cat: '雜貨／加工', name: '糖', req: [60, 120, 180], note: '食品店每週限購（蘋果汁、烤整顆馬鈴薯共用）' },
+  { id: 'k6', cat: '採集／狩獵', name: '雞蛋', req: [15, 30, 45], note: '杜巴頓鳥巢採集（煎蛋用）' },
+  { id: 'k7', cat: '採集／商店', name: '高麗菜', req: [15, 30, 45], note: '食品店購買／採集 Lv.15+（美乃滋炒肉用）' },
+  { id: 'k8', cat: '通用採集', name: '裝水的瓶子', req: [15, 30, 45], note: '買空瓶後至水邊取水（蘋果汁用）' },
+  { id: 'k9', cat: '雜貨／加工', name: '鹽', req: [15, 30, 45], note: '食品店每週限購（煎蛋用）' },
+  { id: 'k10', cat: '雜貨／加工', name: '美乃滋', req: [15, 30, 45], note: '食材加工製作：雞蛋+油+醋（美乃滋炒肉用）' }
+];
+
+const RAW_DATA = [
+  { id: 'r1', src: '採礦(鐵)', name: '鐵礦石', req: [115, 230, 340], links: [{ id: 'c1', batch: 3, perBatch: 10 }, { id: 'c4', batch: 3, perBatch: 10 }], desc: '受「鋼錠、合金鋼錠」庫存扣減' },
+  { id: 'r2', src: '採礦(煤)', name: '煤炭', req: [62, 124, 184], links: [{ id: 'c1', batch: 3, perBatch: 5 }, { id: 'c4', batch: 3, perBatch: 6 }], desc: '受「鋼錠、合金鋼錠」庫存扣減' },
+  { id: 'r3', src: '採礦(銅)', name: '銅礦石', req: [30, 60, 90], links: [{ id: 'c4', batch: 3, perBatch: 15 }], desc: '受「合金鋼錠」庫存扣減' },
+  { id: 'r4', src: '狩獵/雜貨', name: '生皮', req: [70, 140, 200], links: [{ id: 'c2', batch: 3, perBatch: 10 }], desc: '受「皮革+」庫存扣減' },
+  { id: 'r5', src: '狩獵(高級)', name: '高級生皮', req: [30, 60, 90], links: [{ id: 'c5', batch: 3, perBatch: 15 }], desc: '受「高級皮革」庫存扣減' },
+  { id: 'r6', src: '雜貨/加工', name: '單寧粉末', req: [44, 88, 128], links: [{ id: 'c2', batch: 3, perBatch: 6 }, { id: 'c5', batch: 3, perBatch: 8 }], desc: '受「皮革+、高級皮革」庫存扣減' },
+  { id: 'r7', src: '採集(剪毛)', name: '羊毛', req: [66, 132, 188], links: [{ id: 'c7', batch: 3, perBatch: 20 }], desc: '受「布料+」庫存扣減' },
+  { id: 'r8', src: '採集(高級)', name: '高級羊毛', req: [30, 60, 90], links: [{ id: 'c6', batch: 3, perBatch: 15 }], desc: '受「高級布料」庫存扣減' },
+  { id: 'r9', src: '伐木(原木)', name: '原木', req: [30, 60, 80], links: [{ id: 'c3', batch: 3, perBatch: 10 }], desc: '受「木材+」庫存扣減' },
+  { id: 'r10', src: '伐木(副產)', name: '樹液', req: [12, 24, 32], links: [{ id: 'c3', batch: 3, perBatch: 4 }], desc: '受「木材+」庫存扣減' },
+  { id: 'r11', src: '採集(鳥巢)', name: '雞蛋(做美乃滋用)', req: [15, 30, 45], links: [{ id: 'k10', batch: 1, perBatch: 1 }], desc: '受「美乃滋」庫存扣減' },
+  { id: 'r12', src: '食品店限購', name: '食用油(做美乃滋用)', req: [15, 30, 45], links: [{ id: 'k10', batch: 1, perBatch: 1 }], desc: '受「美乃滋」庫存扣減' },
+  { id: 'r13', src: '食品店限購', name: '醋(做美乃滋用)', req: [15, 30, 45], links: [{ id: 'k10', batch: 1, perBatch: 1 }], desc: '受「美乃滋」庫存扣減' }
+];
+
+const SCROLLS_DATA = [
+  { id: 's1', town: '堤爾克那', price: 300, name: '採集卷軸：蜘蛛絲', loc: '紡織 / 堤爾克那蜘蛛群', defQty: 3 },
+  { id: 's2', town: '堤爾克那', price: 300, name: '採集卷軸：羊毛', loc: '剪羊毛 / 堤爾克那牧場', defQty: 3 },
+  { id: 's3', town: '堤爾克那', price: 300, name: '採集卷軸：血紅藥草', loc: '藥草採集 / 堤爾克那野外', defQty: 3 },
+  { id: 's4', town: '堤爾克那', price: 300, name: '採集卷軸：小麥', loc: '農作物採集 / 堤爾克那農田', defQty: 3 },
+  { id: 's5', town: '堤爾克那', price: 300, name: '採集卷軸：馬鈴薯', loc: '農作物採集 / 堤爾克那農田', defQty: 3 },
+  { id: 's6', town: '杜巴頓', price: 480, name: '採集卷軸：咻咻蘑菇', loc: '藥草採集 / 杜巴頓周邊', defQty: 3 },
+  { id: 's7', town: '杜巴頓', price: 480, name: '採集卷軸：牛奶', loc: '擠牛奶 / 杜巴頓乳牛', defQty: 3 },
+  { id: 's8', town: '杜巴頓', price: 480, name: '採礦卷軸：鐵礦石', loc: '採礦 / 礦山與地下城', defQty: 3 },
+  { id: 's9', town: '杜巴頓', price: 480, name: '採集卷軸：玉米', loc: '農作物採集 / 杜巴頓農田', defQty: 0 },
+  { id: 's10', town: '杜巴頓', price: 480, name: '採集卷軸：洋蔥', loc: '農作物採集 / 杜巴頓農田', defQty: 0 },
+  { id: 's11', town: '庫漢', price: 900, name: '採集卷軸：箭花', loc: '藥草採集 / 庫漢野外', defQty: 3 },
+  { id: 's12', town: '庫漢', price: 900, name: '採集卷軸：雞蛋', loc: '採集 / 雞舍鳥巢', defQty: 3 },
+  { id: 's13', town: '庫漢', price: 900, name: '採集卷軸：高級原木+', loc: '伐木 / 庫漢高級樹林', defQty: 3 },
+  { id: 's14', town: '庫漢', price: 900, name: '採集卷軸：貝類', loc: '採集 / 庫漢海邊', defQty: 0 },
+  { id: 's15', town: '艾明馬夏', price: 1000, name: '採集卷軸：稻米', loc: '農作物採集 / 艾明馬夏農田', defQty: 3 },
+  { id: 's16', town: '艾明馬夏', price: 1000, name: '採集卷軸：南瓜', loc: '農作物採集 / 艾明馬夏農田', defQty: 3 },
+  { id: 's17', town: '艾明馬夏', price: 1000, name: '採集卷軸：黃豆', loc: '農作物採集 / 艾明馬夏農田', defQty: 0 },
+  { id: 's18', town: '艾明馬夏', price: 1000, name: '採集卷軸：防風草', loc: '農作物採集 / 艾明馬夏農田', defQty: 0 }
+];
+
+const ROUTE_DATA = [
+  { id: 'rt1', period: '每週必買', npc: '各大城鎮雜貨店', method: '每週向雜貨店買滿「生皮」（單角限購 60 張）', out2: '生皮 ×120 張 / 週', out3: '生皮 ×180 張 / 週' },
+  { id: 'rt2', period: '每日兌換', npc: '杜加德走廊 — 特蕾西', method: '每天用 10 根「原木」兌換 10 張「生皮」', out2: '生皮 ×140 張 / 週', out3: '生皮 ×210 張 / 週' },
+  { id: 'rt3', period: '每日兌換', npc: '杜加德走廊 — 瓦爾特', method: '用料理「蒸蛤蜊」換音樂盒，再找瓦爾特換 6 張「皮革」', out2: '皮革 ×84 張 / 週', out3: '皮革 ×126 張 / 週' },
+  { id: 'rt4', period: '每日兌換', npc: '杜巴頓 — 格莉娜 & 卡利克斯', method: '每天用 4 個「鮮奶油」換 1 個蘋果奶茶；每 2 個奶茶找卡利克斯換 10 個「皮革+」', out2: '皮革+ ×70 個 / 週（已遠超28個需求）', out3: '皮革+ ×105 個 / 週（已遠超42個需求）' }
+];
+
+const STORAGE_KEY = 'mabi_mobile_weekly_tracker_v2';
+let state = {
+  chars: 2,
+  activeTab: 'craft',
+  stock: {},
+  checked: {},
+  scrollQty: {}
+};
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved) state = { ...state, ...saved };
+  } catch (e) {}
+  SCROLLS_DATA.forEach(s => {
+    if (state.scrollQty[s.id] === undefined) state.scrollQty[s.id] = s.defQty;
+  });
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function getStock(id) {
+  return Math.max(0, parseInt(state.stock[id] || 0, 10));
+}
+
+function renderAll() {
+  const cIdx = state.chars - 1;
+  document.getElementById('sidebar-char-label').textContent = `${state.chars} 角色`;
+
+  document.querySelectorAll('.char-btn').forEach(btn => {
+    const isSelected = parseInt(btn.dataset.chars, 10) === state.chars;
+    btn.classList.toggle('active', isSelected);
+  });
+
+  // 1. 製作卷軸
+  document.getElementById('tbody-craft').innerHTML = CRAFT_DATA.map(item => {
+    const req = item.req[cIdx];
+    const stk = getStock(item.id);
+    const lack = Math.max(0, req - stk);
+    const isDone = !!state.checked[item.id];
+    return `
+      <tr class="${isDone ? 'completed-row' : ''}">
+        <td class="text-center no-strike">
+          <input type="checkbox" data-check="${item.id}" ${isDone ? 'checked' : ''}>
+        </td>
+        <td class="text-slate-500">${item.cat}</td>
+        <td class="font-bold text-slate-900">${item.name}</td>
+        <td class="text-right ${state.chars === 1 ? 'font-bold text-amber-600' : ''}">${item.req[0]}</td>
+        <td class="text-right ${state.chars === 2 ? 'font-bold text-amber-600' : ''}">${item.req[1]}</td>
+        <td class="text-right ${state.chars === 3 ? 'font-bold text-amber-600' : ''}">${item.req[2]}</td>
+        <td class="text-center bg-amber-td no-strike">
+          <input type="number" min="0" data-stock="${item.id}" value="${stk}">
+        </td>
+        <td class="text-right font-extrabold ${lack > 0 ? 'text-rose-600' : 'text-emerald-600'}">${lack}</td>
+        <td class="text-xs text-slate-500">${item.note}</td>
+      </tr>
+    `;
+  }).join('');
+
+  // 2. 料理卷軸
+  document.getElementById('tbody-cook').innerHTML = COOK_DATA.map(item => {
+    const req = item.req[cIdx];
+    const stk = getStock(item.id);
+    const lack = Math.max(0, req - stk);
+    const isDone = !!state.checked[item.id];
+    return `
+      <tr class="${isDone ? 'completed-row' : ''}">
+        <td class="text-center no-strike">
+          <input type="checkbox" data-check="${item.id}" ${isDone ? 'checked' : ''}>
+        </td>
+        <td class="text-slate-500">${item.cat}</td>
+        <td class="font-bold text-slate-900">${item.name}</td>
+        <td class="text-right ${state.chars === 1 ? 'font-bold text-amber-600' : ''}">${item.req[0]}</td>
+        <td class="text-right ${state.chars === 2 ? 'font-bold text-amber-600' : ''}">${item.req[1]}</td>
+        <td class="text-right ${state.chars === 3 ? 'font-bold text-amber-600' : ''}">${item.req[2]}</td>
+        <td class="text-center bg-amber-td no-strike">
+          <input type="number" min="0" data-stock="${item.id}" value="${stk}">
+        </td>
+        <td class="text-right font-extrabold ${lack > 0 ? 'text-rose-600' : 'text-emerald-600'}">${lack}</td>
+        <td class="text-xs text-slate-500">${item.note}</td>
+      </tr>
+    `;
+  }).join('');
+
+  // 3. 底層原料拆解 (加工連動公式)
+  document.getElementById('tbody-raw').innerHTML = RAW_DATA.map(item => {
+    const baseReq = item.req[cIdx];
+    let savedRaw = 0;
+    item.links.forEach(link => {
+      const targetItem = [...CRAFT_DATA, ...COOK_DATA].find(x => x.id === link.id);
+      if (!targetItem) return;
+      const targetReq = targetItem.req[cIdx];
+      const targetStk = Math.min(targetReq, getStock(link.id));
+      const savedBatches = Math.floor(targetStk / link.batch);
+      savedRaw += savedBatches * link.perBatch;
+    });
+    const adjustedNeed = Math.max(0, baseReq - savedRaw);
+    const rawStk = getStock(item.id);
+    const finalLack = Math.max(0, adjustedNeed - rawStk);
+    const isDone = !!state.checked[item.id];
+    return `
+      <tr class="${isDone ? 'completed-row' : ''}">
+        <td class="text-center no-strike">
+          <input type="checkbox" data-check="${item.id}" ${isDone ? 'checked' : ''}>
+        </td>
+        <td class="text-slate-500">${item.src}</td>
+        <td class="font-bold text-slate-900">${item.name}</td>
+        <td class="text-right text-slate-600">${baseReq}</td>
+        <td class="text-right font-bold text-indigo-700">${adjustedNeed} ${savedRaw > 0 ? `<span class="text-xs text-emerald-600">(-${savedRaw})</span>` : ''}</td>
+        <td class="text-center bg-amber-td no-strike">
+          <input type="number" min="0" data-stock="${item.id}" value="${rawStk}">
+        </td>
+        <td class="text-right font-extrabold ${finalLack > 0 ? 'text-rose-600' : 'text-emerald-600'}">${finalLack}</td>
+        <td class="text-xs text-slate-500">${item.desc}</td>
+      </tr>
+    `;
+  }).join('');
+
+  // 4. 採集卷軸與金幣
+  let totalGold = 0;
+  document.getElementById('tbody-scrolls').innerHTML = SCROLLS_DATA.map(item => {
+    const qty = Math.max(0, parseInt(state.scrollQty[item.id] ?? item.defQty, 10));
+    const totalCount = qty * state.chars;
+    const subGold = totalCount * item.price;
+    totalGold += subGold;
+    const isDone = !!state.checked[item.id];
+    return `
+      <tr class="${isDone ? 'completed-row' : ''}">
+        <td class="text-center no-strike">
+          <input type="checkbox" data-check="${item.id}" ${isDone ? 'checked' : ''}>
+        </td>
+        <td class="text-slate-600 font-bold">${item.town}</td>
+        <td class="text-right text-slate-600">${item.price.toLocaleString()} G</td>
+        <td class="font-bold text-slate-900">${item.name}</td>
+        <td class="text-center bg-amber-td no-strike">
+          <input type="number" min="0" max="10" data-scroll="${item.id}" value="${qty}">
+        </td>
+        <td class="text-right font-bold">${totalCount} 張</td>
+        <td class="text-right font-bold text-amber-700">${subGold.toLocaleString()} G</td>
+        <td class="text-xs text-slate-500">${item.loc}</td>
+      </tr>
+    `;
+  }).join('');
+
+  document.getElementById('scrolls-total-gold').textContent = `${totalGold.toLocaleString()} G`;
+  document.getElementById('sidebar-gold-label').textContent = `${totalGold.toLocaleString()} G`;
+
+  // 5. 無痛囤積路線
+  document.getElementById('tbody-route').innerHTML = ROUTE_DATA.map(item => {
+    const isDone = !!state.checked[item.id];
+    return `
+      <tr class="${isDone ? 'completed-row' : ''}">
+        <td class="text-center no-strike">
+          <input type="checkbox" data-check="${item.id}" ${isDone ? 'checked' : ''}>
+        </td>
+        <td class="font-bold text-amber-700">${item.period}</td>
+        <td class="font-bold text-slate-900">${item.npc}</td>
+        <td class="text-slate-600">${item.method}</td>
+        <td class="font-bold text-indigo-700">${item.out2}</td>
+        <td class="font-bold text-emerald-700">${item.out3}</td>
+      </tr>
+    `;
+  }).join('');
+
+  bindDynamicEvents();
+}
+
+function bindDynamicEvents() {
+  document.querySelectorAll('input[data-stock]').forEach(inp => {
+    inp.onchange = (e) => {
+      state.stock[e.target.dataset.stock] = Math.max(0, parseInt(e.target.value || 0, 10));
+      saveState();
+      renderAll();
+    };
+  });
+
+  document.querySelectorAll('input[data-scroll]').forEach(inp => {
+    inp.onchange = (e) => {
+      state.scrollQty[e.target.dataset.scroll] = Math.max(0, parseInt(e.target.value || 0, 10));
+      saveState();
+      renderAll();
+    };
+  });
+
+  document.querySelectorAll('input[data-check]').forEach(chk => {
+    chk.onchange = (e) => {
+      state.checked[e.target.dataset.check] = e.target.checked;
+      saveState();
+      renderAll();
+    };
+  });
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.onclick = () => {
+    const target = btn.dataset.tab;
+    state.activeTab = target;
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(`tab-${target}`).classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === target));
+    saveState();
+  };
+});
+
+document.querySelectorAll('.char-btn').forEach(btn => {
+  btn.onclick = () => {
+    state.chars = parseInt(btn.dataset.chars, 10);
+    saveState();
+    renderAll();
+  };
+});
+
+document.getElementById('btn-uncheck-all').onclick = () => {
+  state.checked = {};
+  saveState();
+  renderAll();
+};
+
+document.getElementById('btn-clear-stock').onclick = () => {
+  state.stock = {};
+  saveState();
+  renderAll();
+};
+
+loadState();
+renderAll();
+if (state.activeTab) {
+  document.querySelector(`.tab-btn[data-tab="${state.activeTab}"]`)?.click();
+}
+</script>
+</body>
+</html>
