@@ -88,7 +88,7 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--em);cursor:pointe
     </div>
     <nav>
       <button data-tab="craft" class="tab-btn active"><span>⚔️ 製作卷軸材料總表</span><span class="tab-badge">14</span></button>
-      <button data-tab="equip" class="tab-btn"><span>🛡️ 製作裝備清單</span><span class="tab-badge">13</span></button>
+      <button data-tab="equip" class="tab-btn"><span>🛡️ 製作裝備清單</span><span class="tab-badge">11</span></button>
       <button data-tab="cook" class="tab-btn"><span>🍳 料理卷軸食材總表</span><span class="tab-badge">14</span></button>
       <button data-tab="raw" class="tab-btn"><span>⛏️ 底層原料拆解</span><span class="tab-badge">25</span></button>
       <button data-tab="scrolls" class="tab-btn"><span>📜 18項採集卷軸清單</span><span class="tab-badge">18</span></button>
@@ -119,10 +119,13 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--em);cursor:pointe
     <section id="tab-craft" class="tab-panel active">
       <div class="icard"><div><h2>每週製作卷軸材料總表</h2><p>填入現有庫存自動算尚缺，並扣減底層原料。</p></div><div class="pill">加工連動：鋼錠、皮革+、木材+、合金鋼錠、高級皮革、高級布料、布料+</div></div>
       <div class="tcard"><table><thead><tr id="th-craft"></tr></thead><tbody id="tb-craft"></tbody></table></div>
+
+      <h3 style="font-size:17px">📜 製作卷軸單項配方明細（已開放 11 項）</h3>
+      <div class="tcard"><table><thead><tr id="th-crec-craft"></tr></thead><tbody id="tb-crec-craft"></tbody></table></div>
     </section>
 
     <section id="tab-equip" class="tab-panel">
-      <div class="icard"><div><h2>每週製作裝備與道具清單</h2><p>彙整自製作卷軸材料總表主要用途項目。</p></div></div>
+      <div class="icard"><div><h2>每週製作裝備與道具清單（11項）</h2><p>彙整自製作卷軸單項配方明細項目。</p></div></div>
       <div class="tcard"><table><thead><tr id="th-equip"></tr></thead><tbody id="tb-equip"></tbody></table></div>
     </section>
 
@@ -155,35 +158,46 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--em);cursor:pointe
 </div>
 <script>
 const CRAFT=[
-  {id:'c1',cat:'加工金屬',name:'鋼錠',req:,note:'新月佩劍、重型弩、蓮華魔杖、鎖甲靴、厚皮甲靴、厚布鞋、皮甲靴S、戰鬥服鞋S'},
-  {id:'c2',cat:'加工皮革',name:'皮革+',req:,note:'新月佩劍、鎖甲靴、厚皮甲靴、鱗甲靴S'},
-  {id:'c3',cat:'加工木材',name:'木材+',req:,note:'重型弩、蓮華治癒魔杖'},
-  {id:'c4',cat:'加工金屬',name:'合金鋼錠',req:,note:'鱗甲靴S（艾明馬夏）'},
-  {id:'c5',cat:'加工皮革',name:'高級皮革',req:,note:'皮甲靴S（艾明馬夏）'},
-  {id:'c6',cat:'加工布料',name:'高級布料',req:,note:'戰鬥服鞋子S（艾明馬夏）'},
-  {id:'c7',cat:'加工布料',name:'布料+',req:,note:'厚布戰鬥服鞋子（庫漢）'},
-  {id:'c8',cat:'手工藝耗材',name:'分解的裝備零件',req:,note:'魔法榴彈部件（單次產出5個）'},
-  {id:'c9',cat:'手工藝耗材',name:'鍊金術碎屑',req:,note:'魔法榴彈部件（單次產出5個）'},
-  {id:'c10',cat:'採集原石',name:'石塊',req:,note:'專業營火套組（堤爾克那，每角3組）'},
-  {id:'c11',cat:'採集木材',name:'樹枝',req:,note:'專業營火套組（堤爾克那，每角3組）'},
-  {id:'c12',cat:'採集木材',name:'高級原木+',req:,note:'專業營火套組（堤爾克那，每角3組）'},
-  {id:'c13',cat:'採集藥草',name:'魔力藥草',req:,note:'魔法榴彈部件（單次產出5個）'},
-  {id:'c14',cat:'副本/煉金',name:'峽谷的魔力石',req:,note:'魔法榴彈部件（單次產出5個）'}
+  {id:'c1',cat:'加工金屬',name:'鋼錠',req:,note:'新月佩劍12、重型弩12、蓮華治癒魔杖12、鎖甲靴12、厚皮甲靴6、厚布戰鬥服鞋子6、皮甲靴S12、戰鬥服鞋子S12'},
+  {id:'c2',cat:'加工皮革',name:'皮革+',req:,note:'新月佩劍12、鎖甲靴6、厚皮甲靴12、鱗甲靴S12'},
+  {id:'c3',cat:'加工木材',name:'木材+',req:,note:'重型弩12、蓮華治癒魔杖12'},
+  {id:'c4',cat:'加工金屬',name:'合金鋼錠',req:,note:'鱗甲靴S（艾明馬夏 ×18）'},
+  {id:'c5',cat:'加工皮革',name:'高級皮革',req:,note:'皮甲靴S（艾明馬夏 ×18）'},
+  {id:'c6',cat:'加工布料',name:'高級布料',req:,note:'戰鬥服鞋子S（艾明馬夏 ×18）'},
+  {id:'c7',cat:'加工布料',name:'布料+',req:,note:'厚布戰鬥服鞋子（庫漢 ×12）'},
+  {id:'c8',cat:'手工藝耗材',name:'分解的裝備零件',req:,note:'魔法榴彈部件（單角繳交30個／單次產出5個，需做6次）'},
+  {id:'c9',cat:'手工藝耗材',name:'鍊金術碎屑',req:,note:'魔法榴彈部件（單角繳交30個／單次產出5個，需做6次）'},
+  {id:'c10',cat:'採集原石',name:'石塊',req:,note:'專業營火套組（堤爾克那，單角9組）'},
+  {id:'c11',cat:'採集木材',name:'樹枝',req:,note:'專業營火套組（堤爾克那，單角9組）'},
+  {id:'c12',cat:'採集木材',name:'高級原木+',req:,note:'專業營火套組（堤爾克那，單角9組）'},
+  {id:'c13',cat:'採集藥草',name:'魔力藥草',req:,note:'魔法榴彈部件（單角繳交30個／單次產出5個，需做6次）'},
+  {id:'c14',cat:'副本/煉金',name:'峽谷的魔力石',req:,note:'魔法榴彈部件（單角繳交30個／單次產出5個，需做6次）'}
+];
+const CRAFT_REC=[
+  {id:'cf1',town:'堤爾克那',name:'專業營火套組',price:'300',req:,mats:'樹枝 ×5、高級原木+ ×4、石塊 ×10'},
+  {id:'cf2',town:'堤爾克那',name:'魔法榴彈部件',price:'300',req:,mats:'分解的裝備零件 ×50、鍊金術碎屑 ×50、魔力藥草 ×10、峽谷的魔力石 ×1（單次產出5個）'},
+  {id:'cf3',town:'杜巴頓',name:'新月佩劍',price:'480',req:,mats:'鋼錠 ×2、皮革+ ×2'},
+  {id:'cf4',town:'杜巴頓',name:'重型弩',price:'480',req:,mats:'木材+ ×2、鋼錠 ×2'},
+  {id:'cf5',town:'杜巴頓',name:'蓮華治癒魔杖',price:'480',req:,mats:'木材+ ×2、鋼錠 ×2'},
+  {id:'cf6',town:'庫漢',name:'鎖甲靴',price:'900',req:,mats:'鋼錠 ×2、皮革+ ×1'},
+  {id:'cf7',town:'庫漢',name:'厚皮甲靴',price:'900',req:,mats:'皮革+ ×2、鋼錠 ×1'},
+  {id:'cf8',town:'庫漢',name:'厚布戰鬥服鞋子',price:'900',req:,mats:'布料+ ×2、鋼錠 ×1'},
+  {id:'cf9',town:'艾明馬夏',name:'鱗甲靴S',price:'1,000',req:,mats:'合金鋼錠 ×3、皮革+ ×2'},
+  {id:'cf10',town:'艾明馬夏',name:'皮甲靴S',price:'1,000',req:,mats:'高級皮革 ×3、鋼錠 ×2'},
+  {id:'cf11',town:'艾明馬夏',name:'戰鬥服鞋子S',price:'1,000',req:,mats:'高級布料 ×3、鋼錠 ×2'}
 ];
 const EQUIP=[
-  {id:'e1',cat:'武器製作',name:'新月佩劍',town:'—',mats:'鋼錠、皮革+'},
-  {id:'e2',cat:'武器製作',name:'重型弩',town:'—',mats:'鋼錠、木材+'},
-  {id:'e3',cat:'武器製作',name:'蓮華魔杖',town:'—',mats:'鋼錠'},
-  {id:'e4',cat:'武器製作',name:'蓮華治癒魔杖',town:'—',mats:'木材+'},
-  {id:'e5',cat:'防具製作',name:'鎖甲靴',town:'—',mats:'鋼錠、皮革+'},
-  {id:'e6',cat:'防具製作',name:'厚皮甲靴',town:'—',mats:'鋼錠、皮革+'},
-  {id:'e7',cat:'防具製作',name:'厚布鞋',town:'—',mats:'鋼錠'},
-  {id:'e8',cat:'防具製作',name:'鱗甲靴S',town:'艾明馬夏',mats:'合金鋼錠、皮革+'},
-  {id:'e9',cat:'防具製作',name:'皮甲靴S',town:'艾明馬夏',mats:'高級皮革、鋼錠'},
-  {id:'e10',cat:'防具製作',name:'戰鬥服鞋子S',town:'艾明馬夏',mats:'高級布料、鋼錠'},
-  {id:'e11',cat:'防具製作',name:'厚布戰鬥服鞋子',town:'庫漢',mats:'布料+'},
-  {id:'e12',cat:'手工藝製作',name:'魔法榴彈部件',town:'—',mats:'分解的裝備零件、鍊金術碎屑、魔力藥草、峽谷的魔力石'},
-  {id:'e13',cat:'營火製作',name:'專業營火套組（每角3組）',town:'堤爾克那',mats:'石塊、樹枝、高級原木+'}
+  {id:'e1',cat:'營火製作',name:'專業營火套組（單角9組）',town:'堤爾克那',mats:'樹枝 ×5、高級原木+ ×4、石塊 ×10'},
+  {id:'e2',cat:'手工藝製作',name:'魔法榴彈部件（單角30個）',town:'堤爾克那',mats:'分解的裝備零件 ×50、鍊金術碎屑 ×50、魔力藥草 ×10、峽谷的魔力石 ×1'},
+  {id:'e3',cat:'武器製作',name:'新月佩劍',town:'杜巴頓',mats:'鋼錠 ×2、皮革+ ×2'},
+  {id:'e4',cat:'武器製作',name:'重型弩',town:'杜巴頓',mats:'木材+ ×2、鋼錠 ×2'},
+  {id:'e5',cat:'武器製作',name:'蓮華治癒魔杖',town:'杜巴頓',mats:'木材+ ×2、鋼錠 ×2'},
+  {id:'e6',cat:'防具製作',name:'鎖甲靴',town:'庫漢',mats:'鋼錠 ×2、皮革+ ×1'},
+  {id:'e7',cat:'防具製作',name:'厚皮甲靴',town:'庫漢',mats:'皮革+ ×2、鋼錠 ×1'},
+  {id:'e8',cat:'防具製作',name:'厚布戰鬥服鞋子',town:'庫漢',mats:'布料+ ×2、鋼錠 ×1'},
+  {id:'e9',cat:'防具製作',name:'鱗甲靴S',town:'艾明馬夏',mats:'合金鋼錠 ×3、皮革+ ×2'},
+  {id:'e10',cat:'防具製作',name:'皮甲靴S',town:'艾明馬夏',mats:'高級皮革 ×3、鋼錠 ×2'},
+  {id:'e11',cat:'防具製作',name:'戰鬥服鞋子S',town:'艾明馬夏',mats:'高級布料 ×3、鋼錠 ×2'}
 ];
 const COOK=[
   {id:'k1',cat:'採集／狩獵',name:'蘋果',req:,note:'料理卷軸 60（蘋果汁）'},
@@ -261,7 +275,7 @@ const RT=[
   {id:'rt9',p:'每日兌換',npc:'杜加德走廊 — 艾爾文',m:'1 炒蔬菜 → 4 高級木材（每日 2 次）',o2:'高級木材 ×112 個 / 週',o3:'高級木材 ×168 個 / 週'},
   {id:'rt10',p:'每日兌換',npc:'堤爾克那 — 佛格斯',m:'2 鋼錠 → 1 合金鋼錠（每日 4 次）',o2:'合金鋼錠 ×56 個 / 週',o3:'合金鋼錠 ×84 個 / 週'}
 ];
-const KEY='mabi_w_final_v1';
+const KEY='mabi_w_final_v2';
 let st={c:2,t:'craft',s:{},k:{}};
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d)st={...st,...d}}catch(e){}
 const sv=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -289,7 +303,12 @@ function render(){
   };
   rMat('th-craft','tb-craft',CRAFT,'主要用途 / 備註');
   rMat('th-cook','tb-cook',COOK,'取得來源 / 用途明細');
-  document.getElementById('th-equip').innerHTML=`${H}<th>分類</th><th>裝備／道具名稱</th><th>對應城鎮</th><th>所需製作材料</th>`;
+  document.getElementById('th-crec-craft').innerHTML=`${H}<th>城鎮</th><th>製作卷軸</th><th class="tr">單價</th><th class="tr">${c}角繳交</th><th>所需材料明細</th>`;
+  document.getElementById('tb-crec-craft').innerHTML=CRAFT_REC.map(x=>{
+    const r=x.req[ci],k=cc(x.id,c);
+    return`<tr class="${k.ok?'done':''}">${k.h}<td>${x.town}</td><td style="font-weight:700;color:var(--ambd)">${x.name}</td><td class="tr nt">${x.price}</td><td class="tr hl">${r}</td><td><b>${x.mats}</b></td></tr>`;
+  }).join('');
+  document.getElementById('th-equip').innerHTML=`${H}<th>分類</th><th>裝備／道具名稱</th><th>對應城鎮</th><th>單次製作所需材料</th>`;
   document.getElementById('tb-equip').innerHTML=EQUIP.map(x=>{
     const k=cc(x.id,c);
     return`<tr class="${k.ok?'done':''}">${k.h}<td class="nt">${x.cat}</td><td><b>${x.name}</b></td><td>${x.town}</td><td class="nt">${x.mats}</td></tr>`;
