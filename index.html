@@ -1,79 +1,165 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>瑪奇 Mobile — 每週材料與卷軸計算機</title>
 <style>
-:root{--bg:#f1f5f9;--card:#fff;--side:#0f172a;--txt:#1e293b;--mut:#64748b;--bdr:#e2e8f0;--amb:#f59e0b;--ambd:#b45309;--ambb:#fffbeb;--em:#059669;--emb:#ecfdf5;--rs:#e11d48;--rsb:#fff1f2;--ind:#4338ca}
-*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--txt);display:flex;min-height:100vh}
-aside{width:270px;background:var(--side);color:#f8fafc;flex-shrink:0;display:flex;flex-direction:column;justify-content:space-between;position:sticky;top:0;height:100vh}
-.brand{padding:22px;border-bottom:1px solid #1e293b}.badge{display:inline-block;padding:2px 10px;font-size:12px;font-weight:600;background:rgba(245,158,11,.2);color:#fcd34d;border-radius:999px;margin-bottom:8px}
-.brand h1{margin:0;font-size:18px;color:#fff}.brand p{margin:6px 0 0;font-size:12px;color:#94a3b8}
-nav{padding:14px;display:flex;flex-direction:column;gap:6px}.tab-btn{width:100%;display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border:none;border-radius:10px;background:transparent;color:#cbd5e1;font-size:14px;font-weight:600;cursor:pointer;text-align:left}
-.tab-btn:hover{background:#1e293b}.tab-btn.active{background:var(--amb);color:#0f172a}.tab-badge{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.1)}.tab-btn.active .tab-badge{background:rgba(15,23,42,.15);color:#0f172a}
-.sfoot{padding:18px;border-top:1px solid #1e293b;font-size:12px;color:#94a3b8}.main-wrap{flex:1;display:flex;flex-direction:column;min-width:0}
-header{background:var(--card);border-bottom:1px solid var(--bdr);padding:14px 24px;position:sticky;top:0;z-index:20}
-.h-in{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.c-sel{display:inline-flex;background:#f1f5f9;padding:4px;border-radius:8px;border:1px solid var(--bdr)}.char-btn{padding:6px 14px;border:none;border-radius:6px;background:transparent;color:#475569;font-size:14px;font-weight:700;cursor:pointer}.char-btn.active{background:#fff;color:#d97706}
-.btn-act{padding:8px 13px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid}.btn-unchk{background:var(--emb);color:#047857;border-color:#a7f3d0}.btn-clr{background:var(--rsb);color:#be123c;border-color:#fecdd3}
-main{flex:1;padding:22px;max-width:1280px;width:100%;margin:0 auto}.tab-panel{display:none}.tab-panel.active{display:block}
-.icard{background:var(--card);padding:18px;border-radius:12px;border:1px solid var(--bdr);margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.icard h2{margin:0;font-size:17px}.icard p{margin:4px 0 0;font-size:13px;color:var(--mut)}.pill{font-size:13px;background:var(--ambb);color:#92400e;padding:7px 12px;border-radius:8px;border:1px solid #fde68a;font-weight:500}
+:root{
+  --bg:#f1f5f9;--card:#fff;--side:#0f172a;--txt:#1e293b;--mut:#64748b;
+  --bdr:#e2e8f0;--amb:#f59e0b;--ambd:#b45309;--ambb:#fffbeb;
+  --em:#059669;--emb:#ecfdf5;--rs:#e11d48;--rsb:#fff1f2;--ind:#4338ca;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;
+  font-size:16px;background:var(--bg);color:var(--txt);
+  display:flex;min-height:100vh;
+}
+aside{
+  width:285px;background:var(--side);color:#f8fafc;flex-shrink:0;
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:sticky;top:0;height:100vh;
+}
+.brand{padding:24px;border-bottom:1px solid #1e293b}
+.badge{
+  display:inline-block;padding:3px 11px;font-size:13px;font-weight:600;
+  background:rgba(245,158,11,.2);color:#fcd34d;border-radius:999px;margin-bottom:8px;
+}
+.brand h1{margin:0;font-size:20px;color:#fff}
+.brand p{margin:6px 0 0;font-size:13px;color:#94a3b8}
+nav{padding:14px;display:flex;flex-direction:column;gap:6px}
+.tab-btn{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  padding:12px 15px;border:none;border-radius:10px;background:transparent;
+  color:#cbd5e1;font-size:15px;font-weight:600;cursor:pointer;text-align:left;
+}
+.tab-btn:hover{background:#1e293b}
+.tab-btn.active{background:var(--amb);color:#0f172a}
+.tab-badge{font-size:12px;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.1)}
+.tab-btn.active .tab-badge{background:rgba(15,23,42,.15);color:#0f172a}
+.sfoot{padding:18px;border-top:1px solid #1e293b;font-size:13px;color:#94a3b8}
+.main-wrap{flex:1;display:flex;flex-direction:column;min-width:0}
+header{background:var(--card);border-bottom:1px solid var(--bdr);padding:15px 24px;position:sticky;top:0;z-index:20}
+.h-in{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.c-sel{display:inline-flex;background:#f1f5f9;padding:4px;border-radius:8px;border:1px solid var(--bdr)}
+.char-btn{padding:7px 16px;border:none;border-radius:6px;background:transparent;color:#475569;font-size:15px;font-weight:700;cursor:pointer}
+.char-btn.active{background:#fff;color:#d97706}
+.btn-act{padding:9px 14px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:1px solid}
+.btn-unchk{background:var(--emb);color:#047857;border-color:#a7f3d0}
+.btn-clr{background:var(--rsb);color:#be123c;border-color:#fecdd3}
+main{flex:1;padding:24px;max-width:1320px;width:100%;margin:0 auto}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.icard{
+  background:var(--card);padding:20px;border-radius:12px;border:1px solid var(--bdr);
+  margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+}
+.icard h2{margin:0;font-size:19px}
+.icard p{margin:5px 0 0;font-size:14px;color:var(--mut)}
+.pill{font-size:14px;background:var(--ambb);color:#92400e;padding:8px 14px;border-radius:8px;border:1px solid #fde68a;font-weight:500}
 .tcard{background:var(--card);border-radius:12px;border:1px solid var(--bdr);overflow-x:auto;margin-bottom:18px}
-table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}thead{background:#f8fafc;border-bottom:1px solid var(--bdr)}th,td{padding:11px 13px;border-bottom:1px solid #f1f5f9}th{white-space:nowrap}
-.tc{text-align:center}.tr{text-align:right}.bgs{background:rgba(254,243,199,.55)}.cth{color:#047857;background:rgba(236,253,245,.7)}
-input[type=number]{width:74px;padding:4px 7px;text-align:right;font-weight:600;background:#fef3c7;border:1px solid #fcd34d;border-radius:6px}
-input[type=checkbox]{width:17px;height:17px;accent-color:var(--em);cursor:pointer}
-.done{background:#f0fdf4!important;color:#9ca3af}.done td{text-decoration:line-through}.done td.ns,.done td.ns *{text-decoration:none!important}
-.hl{font-weight:800;color:#d97706}.lp{font-weight:800;color:var(--rs)}.lz{font-weight:800;color:var(--em)}.nt{font-size:12px;color:var(--mut)}
-@media(max-width:900px){body{flex-direction:column}aside{width:100%;height:auto;position:static}nav{flex-direction:row;overflow-x:auto}.tab-btn{white-space:nowrap;width:auto}}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}
+thead{background:#f8fafc;border-bottom:1px solid var(--bdr)}
+th,td{padding:13px 14px;border-bottom:1px solid #f1f5f9;line-height:1.5}
+th{white-space:nowrap;font-size:15px}
+.tc{text-align:center}.tr{text-align:right}
+.bgs{background:rgba(254,243,199,.55)}.cth{color:#047857;background:rgba(236,253,245,.7)}
+input[type=number]{width:82px;padding:5px 8px;text-align:right;font-weight:700;font-size:15px;background:#fef3c7;border:1px solid #fcd34d;border-radius:6px}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--em);cursor:pointer}
+.done{background:#f0fdf4!important;color:#9ca3af}.done td{text-decoration:line-through}
+.done td.ns,.done td.ns *{text-decoration:none!important}
+.hl{font-weight:800;color:#d97706;font-size:16px}
+.lp{font-weight:800;color:var(--rs);font-size:16px}
+.lz{font-weight:800;color:var(--em);font-size:16px}
+.nt{font-size:14px;color:var(--mut)}
+@media(max-width:900px){
+  body{flex-direction:column}aside{width:100%;height:auto;position:static}
+  nav{flex-direction:row;overflow-x:auto}.tab-btn{white-space:nowrap;width:auto}
+}
 </style>
 </head>
 <body>
 <aside>
   <div>
-    <div class="brand"><span class="badge">Mabinogi Mobile</span><h1>每週材料與卷軸計算機</h1><p>1~3角色獨立打勾・加工連動扣減</p></div>
+    <div class="brand">
+      <span class="badge">Mabinogi Mobile</span>
+      <h1>每週材料與卷軸計算機</h1>
+      <p>1~3角色獨立打勾・加工連動扣減</p>
+    </div>
     <nav>
       <button data-tab="craft" class="tab-btn active"><span>⚔️ 製作卷軸材料總表</span><span class="tab-badge">14</span></button>
       <button data-tab="equip" class="tab-btn"><span>🛡️ 製作裝備清單</span><span class="tab-badge">13</span></button>
       <button data-tab="cook" class="tab-btn"><span>🍳 料理卷軸食材總表</span><span class="tab-badge">14</span></button>
-      <button data-tab="raw" class="tab-btn"><span>⛏️ 底層原料拆解</span><span class="tab-badge">13</span></button>
+      <button data-tab="raw" class="tab-btn"><span>⛏️ 底層原料拆解</span><span class="tab-badge">22</span></button>
       <button data-tab="scrolls" class="tab-btn"><span>📜 18項採集卷軸清單</span><span class="tab-badge">18</span></button>
-      <button data-tab="route" class="tab-btn"><span>🗺️ 無痛囤積與兌換路線</span><span class="tab-badge">10</span></button>
+      <button data-tab="route" class="tab-btn"><span>🗺️ 無痛囤積與兌換路線</span><span class="tab-badge">9</span></button>
     </nav>
   </div>
-  <div class="sfoot"><div>目前設定：<b id="s-char" style="color:#fbbf24">2 角色</b></div><p style="margin:6px 0 0;font-size:11px">資料自動儲存在本機瀏覽器。</p></div>
+  <div class="sfoot">
+    <div>目前設定：<b id="s-char" style="color:#fbbf24">2 角色</b></div>
+    <p style="margin:6px 0 0;font-size:12px">資料自動儲存在本機瀏覽器。</p>
+  </div>
 </aside>
 <div class="main-wrap">
   <header><div class="h-in">
-    <div style="display:flex;align-items:center;gap:10px"><b>計算角色數：</b><div class="c-sel"><button data-chars="1" class="char-btn">1 角色</button><button data-chars="2" class="char-btn active">2 角色</button><button data-chars="3" class="char-btn">3 角色</button></div></div>
-    <div style="display:flex;gap:8px"><button id="b-unchk" class="btn-act btn-unchk">☑️ 一鍵取消所有打勾</button><button id="b-clr" class="btn-act btn-clr">🧹 一鍵清空所有庫存輸入</button></div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <b>計算角色數：</b>
+      <div class="c-sel">
+        <button data-chars="1" class="char-btn">1 角色</button>
+        <button data-chars="2" class="char-btn active">2 角色</button>
+        <button data-chars="3" class="char-btn">3 角色</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button id="b-unchk" class="btn-act btn-unchk">☑️ 一鍵取消所有打勾</button>
+      <button id="b-clr" class="btn-act btn-clr">🧹 一鍵清空所有庫存輸入</button>
+    </div>
   </div></header>
   <main>
-    <section id="tab-craft" class="tab-panel active"><div class="icard"><div><h2>每週製作卷軸材料總表</h2><p>填入現有庫存自動算尚缺，並扣減底層原料。</p></div><div class="pill">加工連動：鋼錠、皮革+、木材+、合金鋼錠、高級皮革、高級布料、布料+</div></div><div class="tcard"><table><thead><tr id="th-craft"></tr></thead><tbody id="tb-craft"></tbody></table></div></section>
-    <section id="tab-equip" class="tab-panel"><div class="icard"><div><h2>每週製作裝備與道具清單</h2><p>彙整自製作卷軸材料總表主要用途項目。</p></div></div><div class="tcard"><table><thead><tr id="th-equip"></tr></thead><tbody id="tb-equip"></tbody></table></div></section>
-    <section id="tab-cook" class="tab-panel"><div class="icard"><div><h2>每週料理卷軸＋每日兌換料理食材總表</h2><p>已自動加總料理卷軸與每日 NPC 兌換料理（蒸蛤蜊×7、炒蔬菜×14、鮮奶油×28）之每週食材需求。</p></div></div><div class="tcard"><table><thead><tr id="th-cook"></tr></thead><tbody id="tb-cook"></tbody></table></div><h3 style="font-size:15px">📋 每日兌換用料理單次食譜對照</h3><div class="tcard"><table><thead><tr id="th-rec"></tr></thead><tbody id="tb-rec"></tbody></table></div></section>
-    <section id="tab-raw" class="tab-panel"><div class="icard"><div><h2>底層採集與商店原料拆解表</h2><p>每 1 次加工產出 3 個成品精算，自動扣減成品庫存。</p></div></div><div class="tcard"><table><thead><tr id="th-raw"></tr></thead><tbody id="tb-raw"></tbody></table></div></section>
-    <section id="tab-scrolls" class="tab-panel"><div class="icard"><div><h2>採集／採礦卷軸清單與採集總數統計（18項）</h2><p>每角買滿 3 張：單角 30 / 2角 60 / 3角 90。</p></div></div><div class="tcard"><table><thead><tr id="th-scr"></tr></thead><tbody id="tb-scr"></tbody></table></div></section>
-    <section id="tab-route" class="tab-panel"><div class="icard"><div><h2>皮革與布料無痛囤積路線＆每日 NPC 材料兌換</h2><p>透過每日 NPC 兌換與雜貨店限購累積關鍵素材。</p></div></div><div class="tcard"><table><thead><tr id="th-rt"></tr></thead><tbody id="tb-rt"></tbody></table></div></section>
+    <section id="tab-craft" class="tab-panel active">
+      <div class="icard"><div><h2>每週製作卷軸材料總表</h2><p>填入現有庫存自動算尚缺，並扣減底層原料。</p></div><div class="pill">加工連動：鋼錠、皮革+、木材+、合金鋼錠、高級皮革、高級布料、布料+</div></div>
+      <div class="tcard"><table><thead><tr id="th-craft"></tr></thead><tbody id="tb-craft"></tbody></table></div>
+    </section>
+    <section id="tab-equip" class="tab-panel">
+      <div class="icard"><div><h2>每週製作裝備與道具清單</h2><p>彙整自製作卷軸材料總表主要用途項目。</p></div></div>
+      <div class="tcard"><table><thead><tr id="th-equip"></tr></thead><tbody id="tb-equip"></tbody></table></div>
+    </section>
+    <section id="tab-cook" class="tab-panel">
+      <div class="icard"><div><h2>每週料理卷軸＋每日兌換料理食材總表</h2><p>已自動加總料理卷軸與每日 NPC 兌換料理（蒸蛤蜊×7、炒蔬菜×14、鮮奶油×28）之每週食材需求。</p></div></div>
+      <div class="tcard"><table><thead><tr id="th-cook"></tr></thead><tbody id="tb-cook"></tbody></table></div>
+      <h3 style="font-size:17px">📋 每日兌換用料理單次食譜對照（填入成品庫存可連動扣減底層原料）</h3>
+      <div class="tcard"><table><thead><tr id="th-rec"></tr></thead><tbody id="tb-rec"></tbody></table></div>
+    </section>
+    <section id="tab-raw" class="tab-panel">
+      <div class="icard"><div><h2>底層採集與商店原料拆解表</h2><p>依加工產出比例精算，自動扣減製作材料與料理成品庫存。</p></div></div>
+      <div class="tcard"><table><thead><tr id="th-raw"></tr></thead><tbody id="tb-raw"></tbody></table></div>
+    </section>
+    <section id="tab-scrolls" class="tab-panel">
+      <div class="icard"><div><h2>採集／採礦卷軸清單與採集總數統計（18項）</h2><p>每角買滿 3 張：單角 30 / 2角 60 / 3角 90。</p></div></div>
+      <div class="tcard"><table><thead><tr id="th-scr"></tr></thead><tbody id="tb-scr"></tbody></table></div>
+    </section>
+    <section id="tab-route" class="tab-panel">
+      <div class="icard"><div><h2>皮革與布料無痛囤積路線＆每日 NPC 材料兌換</h2><p>透過每日 NPC 兌換與雜貨店限購累積關鍵素材。</p></div></div>
+      <div class="tcard"><table><thead><tr id="th-rt"></tr></thead><tbody id="tb-rt"></tbody></table></div>
+    </section>
   </main>
 </div>
 <script>
 const CRAFT=[
-  {id:'c1',cat:'加工金屬',name:'鋼錠',req:[28,56,84],note:'新月佩劍、重型弩、蓮華魔杖、鎖甲靴、厚皮甲靴、厚布鞋、皮甲靴S、戰鬥服鞋S'},
-  {id:'c2',cat:'加工皮革',name:'皮革+',req:[14,28,42],note:'新月佩劍、鎖甲靴、厚皮甲靴、鱗甲靴S'},
-  {id:'c3',cat:'加工木材',name:'木材+',req:[8,16,24],note:'重型弩、蓮華治癒魔杖'},
-  {id:'c4',cat:'加工金屬',name:'合金鋼錠',req:[6,12,18],note:'鱗甲靴S（艾明馬夏）'},
-  {id:'c5',cat:'加工皮革',name:'高級皮革',req:[6,12,18],note:'皮甲靴S（艾明馬夏）'},
-  {id:'c6',cat:'加工布料',name:'高級布料',req:[6,12,18],note:'戰鬥服鞋子S（艾明馬夏）'},
-  {id:'c7',cat:'加工布料',name:'布料+',req:[4,8,12],note:'厚布戰鬥服鞋子（庫漢）'},
-  {id:'c8',cat:'手工藝耗材',name:'分解的裝備零件',req:[50,50,100],note:'魔法榴彈部件（單次產出5個）'},
-  {id:'c9',cat:'手工藝耗材',name:'鍊金術碎屑',req:[50,50,100],note:'魔法榴彈部件（單次產出5個）'},
-  {id:'c10',cat:'採集原石',name:'石塊',req:[30,60,90],note:'專業營火套組（堤爾克那，每角3組）'},
-  {id:'c11',cat:'採集木材',name:'樹枝',req:[15,30,45],note:'專業營火套組（堤爾克那，每角3組）'},
-  {id:'c12',cat:'採集木材',name:'高級原木+',req:[12,24,36],note:'專業營火套組（堤爾克那，每角3組）'},
-  {id:'c13',cat:'採集藥草',name:'魔力藥草',req:[10,10,20],note:'魔法榴彈部件（單次產出5個）'},
-  {id:'c14',cat:'副本/煉金',name:'峽谷的魔力石',req:[1,1,2],note:'魔法榴彈部件（單次產出5個）'}
+  {id:'c1',cat:'加工金屬',name:'鋼錠',req:,note:'新月佩劍、重型弩、蓮華魔杖、鎖甲靴、厚皮甲靴、厚布鞋、皮甲靴S、戰鬥服鞋S'},
+  {id:'c2',cat:'加工皮革',name:'皮革+',req:,note:'新月佩劍、鎖甲靴、厚皮甲靴、鱗甲靴S'},
+  {id:'c3',cat:'加工木材',name:'木材+',req:,note:'重型弩、蓮華治癒魔杖'},
+  {id:'c4',cat:'加工金屬',name:'合金鋼錠',req:,note:'鱗甲靴S（艾明馬夏）'},
+  {id:'c5',cat:'加工皮革',name:'高級皮革',req:,note:'皮甲靴S（艾明馬夏）'},
+  {id:'c6',cat:'加工布料',name:'高級布料',req:,note:'戰鬥服鞋子S（艾明馬夏）'},
+  {id:'c7',cat:'加工布料',name:'布料+',req:,note:'厚布戰鬥服鞋子（庫漢）'},
+  {id:'c8',cat:'手工藝耗材',name:'分解的裝備零件',req:,note:'魔法榴彈部件（單次產出5個）'},
+  {id:'c9',cat:'手工藝耗材',name:'鍊金術碎屑',req:,note:'魔法榴彈部件（單次產出5個）'},
+  {id:'c10',cat:'採集原石',name:'石塊',req:,note:'專業營火套組（堤爾克那，每角3組）'},
+  {id:'c11',cat:'採集木材',name:'樹枝',req:,note:'專業營火套組（堤爾克那，每角3組）'},
+  {id:'c12',cat:'採集木材',name:'高級原木+',req:,note:'專業營火套組（堤爾克那，每角3組）'},
+  {id:'c13',cat:'採集藥草',name:'魔力藥草',req:,note:'魔法榴彈部件（單次產出5個）'},
+  {id:'c14',cat:'副本/煉金',name:'峽谷的魔力石',req:,note:'魔法榴彈部件（單次產出5個）'}
 ];
 const EQUIP=[
   {id:'e1',cat:'武器製作',name:'新月佩劍',town:'—',mats:'鋼錠、皮革+'},
@@ -91,40 +177,49 @@ const EQUIP=[
   {id:'e13',cat:'營火製作',name:'專業營火套組（每角3組）',town:'堤爾克那',mats:'石塊、樹枝、高級原木+'}
 ];
 const COOK=[
-  {id:'k1',cat:'採集／狩獵',name:'蘋果',req:[60,120,180],note:'料理卷軸 60（蘋果汁）'},
-  {id:'k2',cat:'採集／狩獵',name:'肉',req:[60,120,180],note:'料理卷軸 60（美乃滋炒肉）'},
-  {id:'k3',cat:'採集／狩獵',name:'馬鈴薯',req:[172,344,516],note:'料理卷軸 60 ＋ 炒蔬菜×14 需 112'},
-  {id:'k4',cat:'通用採集',name:'藥草',req:[109,218,327],note:'料理卷軸 60 ＋ 蒸蛤蜊×7 需 21 ＋ 炒蔬菜×14 需 28'},
-  {id:'k5',cat:'雜貨／加工',name:'糖',req:[80,160,240],note:'料理卷軸 60 ＋ 鮮奶油(10次) 需 20'},
-  {id:'k6',cat:'採集／狩獵',name:'雞蛋',req:[75,150,225],note:'料理卷軸 15（煎蛋）＋ 鮮奶油(10次) 需 60'},
-  {id:'k7',cat:'採集／商店',name:'高麗菜',req:[99,198,297],note:'料理卷軸 15 ＋ 炒蔬菜×14 需 84'},
-  {id:'k8',cat:'通用採集',name:'裝水的瓶子',req:[50,100,150],note:'料理卷軸 15 ＋ 蒸蛤蜊×7 需 35'},
-  {id:'k9',cat:'雜貨／加工',name:'鹽',req:[15,30,45],note:'料理卷軸 15（煎蛋用，食品店限購）'},
-  {id:'k10',cat:'雜貨／加工',name:'美乃滋',req:[15,30,45],note:'料理卷軸 15（雞蛋+油+醋加工）'},
-  {id:'k11',cat:'採集／海邊',name:'貝類',req:[70,140,210],note:'每日蒸蛤蜊×1（每週 7 份 × 10）'},
-  {id:'k12',cat:'採集／果樹',name:'檸檬',req:[28,56,84],note:'每日蒸蛤蜊×1（每週 7 份 × 4）'},
-  {id:'k13',cat:'採集／農田',name:'洋蔥',req:[42,84,126],note:'每日炒蔬菜×2（每週 14 份 × 3）'},
-  {id:'k14',cat:'採集／牧場',name:'牛奶',req:[120,240,360],note:'每日鮮奶油×4（每週 28 份需加工 10 次 × 12）'}
+  {id:'k1',cat:'採集／狩獵',name:'蘋果',req:,note:'料理卷軸 60（蘋果汁）'},
+  {id:'k2',cat:'採集／狩獵',name:'肉',req:,note:'料理卷軸 60（美乃滋炒肉）'},
+  {id:'k3',cat:'採集／狩獵',name:'馬鈴薯',req:,note:'料理卷軸 60 ＋ 炒蔬菜×14 需 112'},
+  {id:'k4',cat:'通用採集',name:'藥草',req:,note:'料理卷軸 60 ＋ 蒸蛤蜊×7 需 21 ＋ 炒蔬菜×14 需 28'},
+  {id:'k5',cat:'雜貨／加工',name:'糖',req:,note:'料理卷軸 60 ＋ 鮮奶油(10次) 需 20'},
+  {id:'k6',cat:'採集／狩獵',name:'雞蛋',req:,note:'料理卷軸 15（煎蛋）＋ 鮮奶油(10次) 需 60'},
+  {id:'k7',cat:'採集／商店',name:'高麗菜',req:,note:'料理卷軸 15 ＋ 炒蔬菜×14 需 84'},
+  {id:'k8',cat:'通用採集',name:'裝水的瓶子',req:,note:'料理卷軸 15 ＋ 蒸蛤蜊×7 需 35'},
+  {id:'k9',cat:'雜貨／加工',name:'鹽',req:,note:'料理卷軸 15（煎蛋用，食品店限購）'},
+  {id:'k10',cat:'雜貨／加工',name:'美乃滋',req:,note:'料理卷軸 15（雞蛋+油+醋加工）'},
+  {id:'k11',cat:'採集／海邊',name:'貝類',req:,note:'每日蒸蛤蜊×1（每週 7 份 × 10）'},
+  {id:'k12',cat:'採集／果樹',name:'檸檬',req:,note:'每日蒸蛤蜊×1（每週 7 份 × 4）'},
+  {id:'k13',cat:'採集／農田',name:'洋蔥',req:,note:'每日炒蔬菜×2（每週 14 份 × 3）'},
+  {id:'k14',cat:'採集／牧場',name:'牛奶',req:,note:'每日鮮奶油×4（每週 28 份需加工 10 次 × 12）'}
 ];
 const REC=[
-  {id:'rc1',name:'蒸蛤蜊 ×1',mats:'貝類 ×10、裝水的瓶子 ×5、檸檬 ×4、藥草 ×3',use:'杜加德走廊 — 瓦爾特每日換音樂盒（換 6 張皮革）'},
-  {id:'rc2',name:'炒蔬菜 ×1',mats:'馬鈴薯 ×8、洋蔥 ×3、高麗菜 ×6、藥草 ×2',use:'杜加德走廊 — 艾爾文每日換 4 高級木材（每日 2 次）'},
-  {id:'rc3',name:'鮮奶油 ×3',mats:'牛奶 ×12、雞蛋 ×6、糖 ×2',use:'杜巴頓 — 格莉娜每日 4 鮮奶油換 1 蘋果奶茶（每週 28 個）'}
+  {id:'rc1',name:'蒸蛤蜊 ×1',req:,mats:'貝類 ×10、裝水的瓶子 ×5、檸檬 ×4、藥草 ×3',use:'杜加德走廊 — 瓦爾特每日換音樂盒（換 6 張皮革）'},
+  {id:'rc2',name:'炒蔬菜 ×1',req:,mats:'馬鈴薯 ×8、洋蔥 ×3、高麗菜 ×6、藥草 ×2',use:'杜加德走廊 — 艾爾文每日換 4 高級木材（每日 2 次）'},
+  {id:'rc3',name:'鮮奶油 ×3',req:,mats:'牛奶 ×12、雞蛋 ×6、糖 ×2',use:'杜巴頓 — 格莉娜每日 4 鮮奶油換 1 蘋果奶茶（每週 28 個）'}
 ];
 const RAW=[
-  {id:'r1',src:'採礦(鐵)',name:'鐵礦石',req:[115,230,340],lk:[{id:'c1',b:3,p:10},{id:'c4',b:3,p:10}],d:'受鋼錠、合金鋼錠扣減'},
-  {id:'r2',src:'採礦(煤)',name:'煤炭',req:[62,124,184],lk:[{id:'c1',b:3,p:5},{id:'c4',b:3,p:6}],d:'受鋼錠、合金鋼錠扣減'},
-  {id:'r3',src:'採礦(銅)',name:'銅礦石',req:[30,60,90],lk:[{id:'c4',b:3,p:15}],d:'受合金鋼錠扣減'},
-  {id:'r4',src:'狩獵/雜貨',name:'生皮',req:[70,140,200],lk:[{id:'c2',b:3,p:10}],d:'受皮革+扣減'},
-  {id:'r5',src:'狩獵(高級)',name:'高級生皮',req:[30,60,90],lk:[{id:'c5',b:3,p:15}],d:'受高級皮革扣減'},
-  {id:'r6',src:'雜貨/加工',name:'單寧粉末',req:[44,88,128],lk:[{id:'c2',b:3,p:6},{id:'c5',b:3,p:8}],d:'受皮革+、高級皮革扣減'},
-  {id:'r7',src:'採集(剪毛)',name:'羊毛',req:[66,132,188],lk:[{id:'c7',b:3,p:20}],d:'受布料+扣減'},
-  {id:'r8',src:'採集(高級)',name:'高級羊毛',req:[30,60,90],lk:[{id:'c6',b:3,p:15}],d:'受高級布料扣減'},
-  {id:'r9',src:'伐木(原木)',name:'原木',req:[30,60,80],lk:[{id:'c3',b:3,p:10}],d:'受木材+扣減'},
-  {id:'r10',src:'伐木(副產)',name:'樹液',req:[12,24,32],lk:[{id:'c3',b:3,p:4}],d:'受木材+扣減'},
-  {id:'r11',src:'採集(鳥巢)',name:'雞蛋(做美乃滋)',req:[15,30,45],lk:[{id:'k10',b:1,p:1}],d:'受美乃滋扣減'},
-  {id:'r12',src:'食品店限購',name:'食用油(做美乃滋)',req:[15,30,45],lk:[{id:'k10',b:1,p:1}],d:'受美乃滋扣減'},
-  {id:'r13',src:'食品店限購',name:'醋(做美乃滋)',req:[15,30,45],lk:[{id:'k10',b:1,p:1}],d:'受美乃滋扣減'}
+  {id:'r1',src:'採礦(鐵)',name:'鐵礦石',req:,lk:[{id:'c1',b:3,p:10},{id:'c4',b:3,p:10}],d:'受鋼錠、合金鋼錠扣減'},
+  {id:'r2',src:'採礦(煤)',name:'煤炭',req:,lk:[{id:'c1',b:3,p:5},{id:'c4',b:3,p:6}],d:'受鋼錠、合金鋼錠扣減'},
+  {id:'r3',src:'採礦(銅)',name:'銅礦石',req:,lk:[{id:'c4',b:3,p:15}],d:'受合金鋼錠扣減'},
+  {id:'r4',src:'狩獵/雜貨',name:'生皮',req:,lk:[{id:'c2',b:3,p:10}],d:'受皮革+扣減'},
+  {id:'r5',src:'狩獵(高級)',name:'高級生皮',req:,lk:[{id:'c5',b:3,p:15}],d:'受高級皮革扣減'},
+  {id:'r6',src:'雜貨/加工',name:'單寧粉末',req:,lk:[{id:'c2',b:3,p:6},{id:'c5',b:3,p:8}],d:'受皮革+、高級皮革扣減'},
+  {id:'r7',src:'採集(剪毛)',name:'羊毛',req:,lk:[{id:'c7',b:3,p:20}],d:'受布料+扣減'},
+  {id:'r8',src:'採集(高級)',name:'高級羊毛',req:,lk:[{id:'c6',b:3,p:15}],d:'受高級布料扣減'},
+  {id:'r9',src:'伐木(原木)',name:'原木',req:,lk:[{id:'c3',b:3,p:10}],d:'受木材+扣減'},
+  {id:'r10',src:'伐木(副產)',name:'樹液',req:,lk:[{id:'c3',b:3,p:4}],d:'受木材+扣減'},
+  {id:'r11',src:'採集(鳥巢)',name:'雞蛋(美乃滋+鮮奶油)',req:,lk:[{id:'k10',b:1,p:1},{id:'rc3',b:3,p:6}],d:'受美乃滋、鮮奶油庫存扣減'},
+  {id:'r12',src:'食品店限購',name:'食用油(做美乃滋)',req:,lk:[{id:'k10',b:1,p:1}],d:'受美乃滋扣減'},
+  {id:'r13',src:'食品店限購',name:'醋(做美乃滋)',req:,lk:[{id:'k10',b:1,p:1}],d:'受美乃滋扣減'},
+  {id:'r14',src:'採集/海邊',name:'貝類(蒸蛤蜊)',req:,lk:[{id:'rc1',b:1,p:10}],d:'受蒸蛤蜊成品庫存扣減'},
+  {id:'r15',src:'通用採集',name:'裝水的瓶子(蒸蛤蜊)',req:,lk:[{id:'rc1',b:1,p:5}],d:'受蒸蛤蜊成品庫存扣減'},
+  {id:'r16',src:'採集/果樹',name:'檸檬(蒸蛤蜊)',req:,lk:[{id:'rc1',b:1,p:4}],d:'受蒸蛤蜊成品庫存扣減'},
+  {id:'r17',src:'通用採集',name:'藥草(蒸蛤蜊+炒蔬菜)',req:,lk:[{id:'rc1',b:1,p:3},{id:'rc2',b:1,p:2}],d:'受蒸蛤蜊、炒蔬菜庫存扣減'},
+  {id:'r18',src:'採集/農田',name:'馬鈴薯(炒蔬菜)',req:,lk:[{id:'rc2',b:1,p:8}],d:'受炒蔬菜成品庫存扣減'},
+  {id:'r19',src:'採集/農田',name:'洋蔥(炒蔬菜)',req:,lk:[{id:'rc2',b:1,p:3}],d:'受炒蔬菜成品庫存扣減'},
+  {id:'r20',src:'採集/商店',name:'高麗菜(炒蔬菜)',req:,lk:[{id:'rc2',b:1,p:6}],d:'受炒蔬菜成品庫存扣減'},
+  {id:'r21',src:'採集/牧場',name:'牛奶(鮮奶油)',req:,lk:[{id:'rc3',b:3,p:12}],d:'受鮮奶油成品庫存扣減'},
+  {id:'r22',src:'雜貨/加工',name:'糖(鮮奶油)',req:,lk:[{id:'rc3',b:3,p:2}],d:'受鮮奶油成品庫存扣減'}
 ];
 const SCR=[
   ['s1','堤爾克那','採集卷軸：蜘蛛絲'],['s2','堤爾克那','採集卷軸：羊毛'],
@@ -148,7 +243,7 @@ const RT=[
   {id:'rt9',p:'每日兌換',npc:'杜加德走廊 — 艾爾文',m:'1 炒蔬菜 → 4 高級木材（每日 2 次）',o2:'高級木材 ×112 個 / 週',o3:'高級木材 ×168 個 / 週'},
   {id:'rt10',p:'每日兌換',npc:'堤爾克那 — 佛格斯',m:'2 鋼錠 → 1 合金鋼錠（每日 4 次）',o2:'合金鋼錠 ×56 個 / 週',o3:'合金鋼錠 ×84 個 / 週'}
 ];
-const KEY='mabi_w_v13';
+const KEY='mabi_w_final_v1';
 let st={c:2,t:'craft',s:{},k:{}};
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d)st={...st,...d}}catch(e){}
 const sv=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -181,17 +276,17 @@ function render(){
     const k=cc(x.id,c);
     return`<tr class="${k.ok?'done':''}">${k.h}<td class="nt">${x.cat}</td><td><b>${x.name}</b></td><td>${x.town}</td><td class="nt">${x.mats}</td></tr>`;
   }).join('');
-  document.getElementById('th-rec').innerHTML=`${H}<th>料理成品</th><th>單次製作所需食材</th><th>對應 NPC 兌換用途</th>`;
+  document.getElementById('th-rec').innerHTML=`${H}<th>料理成品</th><th class="tr">${c}角每週需求</th><th class="tc bgs">成品現有庫存</th><th>單次製作所需食材</th><th>對應 NPC 兌換用途</th>`;
   document.getElementById('tb-rec').innerHTML=REC.map(x=>{
-    const k=cc(x.id,c);
-    return`<tr class="${k.ok?'done':''}">${k.h}<td style="font-weight:700;color:var(--ambd)">${x.name}</td><td><b>${x.mats}</b></td><td class="nt">${x.use}</td></tr>`;
+    const r=x.req[ci],s=gs(x.id),k=cc(x.id,c);
+    return`<tr class="${k.ok?'done':''}">${k.h}<td style="font-weight:700;color:var(--ambd)">${x.name}</td><td class="tr hl">${r}</td><td class="tc bgs ns"><input type="number" min="0" data-s="${x.id}" value="${s}"></td><td><b>${x.mats}</b></td><td class="nt">${x.use}</td></tr>`;
   }).join('');
   document.getElementById('th-raw').innerHTML=`${H}<th>原料來源</th><th>底層原料名稱</th><th class="tr">${c}角滿配</th><th class="tr" style="color:var(--ind)">換算尚需(扣成品)</th><th class="tc bgs">底層庫存</th><th class="tr" style="color:var(--rs)">最終尚缺</th><th>連動說明</th>`;
   document.getElementById('tb-raw').innerHTML=RAW.map(x=>{
     const br=x.req[ci];let svR=0;
-    x.lk.forEach(l=>{const t=[...CRAFT,...COOK].find(i=>i.id===l.id);if(t)svR+=Math.floor(Math.min(t.req[ci],gs(l.id))/l.b)*l.p});
+    x.lk.forEach(l=>{const t=[...CRAFT,...COOK,...REC].find(i=>i.id===l.id);if(t)svR+=Math.floor(Math.min(t.req[ci],gs(l.id))/l.b)*l.p});
     const adj=Math.max(0,br-svR),rs=gs(x.id),fl=Math.max(0,adj-rs),k=cc(x.id,c);
-    return`<tr class="${k.ok?'done':''}">${k.h}<td class="nt">${x.src}</td><td><b>${x.name}</b></td><td class="tr">${br}</td><td class="tr" style="font-weight:700;color:var(--ind)">${adj}${svR>0?` <span style="font-size:12px;color:var(--em)">(-${svR})</span>`:''}</td><td class="tc bgs ns"><input type="number" min="0" data-s="${x.id}" value="${rs}"></td><td class="tr ${fl>0?'lp':'lz'}">${fl}</td><td class="nt">${x.d}</td></tr>`;
+    return`<tr class="${k.ok?'done':''}">${k.h}<td class="nt">${x.src}</td><td><b>${x.name}</b></td><td class="tr">${br}</td><td class="tr" style="font-weight:700;color:var(--ind)">${adj}${svR>0?` <span style="font-size:13px;color:var(--em)">(-${svR})</span>`:''}</td><td class="tc bgs ns"><input type="number" min="0" data-s="${x.id}" value="${rs}"></td><td class="tr ${fl>0?'lp':'lz'}">${fl}</td><td class="nt">${x.d}</td></tr>`;
   }).join('');
   document.getElementById('th-scr').innerHTML=`${H}<th>對應城鎮</th><th>卷軸名稱</th><th class="tr">${cl}採集總數</th>`;
   document.getElementById('tb-scr').innerHTML=SCR.map(([id,tw,nm])=>{
