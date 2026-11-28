@@ -89,7 +89,7 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--em);cursor:pointe
     <nav>
       <button data-tab="craft" class="tab-btn active"><span>⚔️ 製作卷軸材料總表</span><span class="tab-badge">14</span></button>
       <button data-tab="cook" class="tab-btn"><span>🍳 料理卷軸食材總表</span><span class="tab-badge">14</span></button>
-      <button data-tab="raw" class="tab-btn"><span>⛏️ 底層原料拆解</span><span class="tab-badge">25</span></button>
+      <button data-tab="raw" class="tab-btn"><span>⛏️ 底層原料拆解</span><span class="tab-badge">24</span></button>
       <button data-tab="scrolls" class="tab-btn"><span>📜 18項採集卷軸清單</span><span class="tab-badge">18</span></button>
       <button data-tab="route" class="tab-btn"><span>🗺️ 無痛囤積與兌換路線</span><span class="tab-badge">9</span></button>
     </nav>
@@ -216,7 +216,6 @@ const RAW=[
   {id:'r10',src:'伐木(副產)',name:'樹液',req:R(32,64,96),lk:new Array({id:'c3',b:3,p:4}),d:'受木材+扣減'},
   {id:'r11',src:'採集(鳥巢)',name:'雞蛋(煎蛋+美乃滋+鮮奶油)',req:R(90,180,270),lk:new Array({id:'cr1',b:1,p:1},{id:'k10',b:1,p:1},{id:'cr3',b:1,p:1},{id:'rc3',b:3,p:6}),d:'受煎蛋、美乃滋、美乃滋炒肉、鮮奶油扣減'},
   {id:'r12',src:'食品店限購',name:'食用油(做美乃滋)',req:R(15,30,45),lk:new Array({id:'k10',b:1,p:1},{id:'cr3',b:1,p:1}),d:'受美乃滋、美乃滋炒肉扣減'},
-  {id:'r13',src:'食品店限購',name:'醋(做美乃滋)',req:R(15,30,45),lk:new Array({id:'k10',b:1,p:1},{id:'cr3',b:1,p:1}),d:'受美乃滋、美乃滋炒肉扣減'},
   {id:'r14',src:'採集/海邊',name:'貝類(蒸蛤蜊)',req:R(70,140,210),lk:new Array({id:'rc1',b:1,p:10}),d:'受蒸蛤蜊成品庫存扣減'},
   {id:'r15',src:'通用採集',name:'裝水的瓶子(蘋果汁+蒸蛤蜊)',req:R(50,100,150),lk:new Array({id:'cr2',b:1,p:1},{id:'rc1',b:1,p:5}),d:'受蘋果汁、蒸蛤蜊成品庫存扣減'},
   {id:'r16',src:'採集/果樹',name:'檸檬(蒸蛤蜊)',req:R(28,56,84),lk:new Array({id:'rc1',b:1,p:4}),d:'受蒸蛤蜊成品庫存扣減'},
@@ -231,15 +230,15 @@ const RAW=[
   {id:'r25',src:'食品店限購',name:'鹽(煎蛋)',req:R(15,30,45),lk:new Array({id:'cr1',b:1,p:1}),d:'受煎蛋成品庫存扣減'}
 ];
 const SCR=new Array(
-  new Array('s1','堤爾克那','採集卷軸：蜘蛛絲'),new Array('s2','堤爾克那','採集卷軸：羊毛'),
-  new Array('s3','堤爾克那','採集卷軸：血紅藥草'),new Array('s4','堤爾克那','採集卷軸：小麥'),
-  new Array('s5','堤爾克那','採集卷軸：馬鈴薯'),new Array('s6','杜巴頓','採集卷軸：咻咻蘑菇'),
-  new Array('s7','杜巴頓','採集卷軸：牛奶'),new Array('s8','杜巴頓','採礦卷軸：鐵礦石'),
-  new Array('s9','杜巴頓','採集卷軸：玉米'),new Array('s10','杜巴頓','採集卷軸：洋蔥'),
-  new Array('s11','庫漢','採集卷軸：箭花'),new Array('s12','庫漢','採集卷軸：雞蛋'),
-  new Array('s13','庫漢','採集卷軸：高級原木+'),new Array('s14','庫漢','採集卷軸：貝類'),
-  new Array('s15','艾明馬夏','採集卷軸：稻米'),new Array('s16','艾明馬夏','採集卷軸：南瓜'),
-  new Array('s17','艾明馬夏','採集卷軸：黃豆'),new Array('s18','艾明馬夏','採集卷軸：防風草')
+  {id:'s1',tw:'堤爾克那',nm:'採集卷軸：蜘蛛絲'},{id:'s2',tw:'堤爾克那',nm:'採集卷軸：羊毛'},
+  {id:'s3',tw:'堤爾克那',nm:'採集卷軸：血紅藥草'},{id:'s4',tw:'堤爾克那',nm:'採集卷軸：小麥'},
+  {id:'s5',tw:'堤爾克那',nm:'採集卷軸：馬鈴薯'},{id:'s6',tw:'杜巴頓',nm:'採集卷軸：咻咻蘑菇'},
+  {id:'s7',tw:'杜巴頓',nm:'採集卷軸：牛奶'},{id:'s8',tw:'杜巴頓',nm:'採礦卷軸：鐵礦石'},
+  {id:'s9',tw:'杜巴頓',nm:'採集卷軸：玉米'},{id:'s10',tw:'杜巴頓',nm:'採集卷軸：洋蔥'},
+  {id:'s11',tw:'庫漢',nm:'採集卷軸：箭花'},{id:'s12',tw:'庫漢',nm:'採集卷軸：雞蛋'},
+  {id:'s13',tw:'庫漢',nm:'採集卷軸：高級原木+'},{id:'s14',tw:'庫漢',nm:'採集卷軸：貝類'},
+  {id:'s15',tw:'艾明馬夏',nm:'採集卷軸：稻米'},{id:'s16',tw:'艾明馬夏',nm:'採集卷軸：南瓜'},
+  {id:'s17',tw:'艾明馬夏',nm:'採集卷軸：黃豆'},{id:'s18',tw:'艾明馬夏',nm:'採集卷軸：防風草'}
 );
 const RT=new Array(
   {id:'rt1',p:'每週必買',npc:'各大城鎮雜貨店',m:'每週向雜貨店買滿「生皮」（單角限購 60 張）',o2:'生皮 ×120 張 / 週',o3:'生皮 ×180 張 / 週'},
@@ -252,7 +251,7 @@ const RT=new Array(
   {id:'rt9',p:'每日兌換',npc:'杜加德走廊 — 艾爾文',m:'1 炒蔬菜 → 4 高級木材（每日 2 次）',o2:'高級木材 ×112 個 / 週',o3:'高級木材 ×168 個 / 週'},
   {id:'rt10',p:'每日兌換',npc:'堤爾克那 — 佛格斯',m:'2 鋼錠 → 1 合金鋼錠（每日 4 次）',o2:'合金鋼錠 ×56 個 / 週',o3:'合金鋼錠 ×84 個 / 週'}
 );
-const KEY='mabi_w_final_v4';
+const KEY='mabi_w_final_v5';
 let st={c:2,t:'craft',s:{},k:{}};
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d)st={...st,...d}}catch(e){}
 const sv=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -300,10 +299,9 @@ function render(){
     return`<tr class="${k.ok?'done':''}">${k.h}<td class="nt">${x.src}</td><td><b>${x.name}</b></td><td class="tr">${br}</td><td class="tr" style="font-weight:700;color:var(--ind)">${adj}${svR>0?` <span style="font-size:13px;color:var(--em)">(-${svR})</span>`:''}</td><td class="tc bgs ns"><input type="number" min="0" data-s="${x.id}" value="${rs}"></td><td class="tr ${fl>0?'lp':'lz'}">${fl}</td><td class="nt">${x.d}</td></tr>`;
   }).join('');
   document.getElementById('th-scr').innerHTML=`${H}<th>對應城鎮</th><th>卷軸名稱</th><th class="tr">${cl}採集總數</th>`;
-  document.getElementById('tb-scr').innerHTML=SCR.map(row=>{
-    const id=row,tw=row,nm=row;
-    const k=cc(id,c);
-    return`<tr class="${k.ok?'done':''}">${k.h}<td>${tw}</td><td><b>${nm}</b></td><td class="tr hl">${30*c}</td></tr>`;
+  document.getElementById('tb-scr').innerHTML=SCR.map(x=>{
+    const k=cc(x.id,c);
+    return`<tr class="${k.ok?'done':''}">${k.h}<td>${x.tw}</td><td><b>${x.nm}</b></td><td class="tr hl">${30*c}</td></tr>`;
   }).join('');
   document.getElementById('th-rt').innerHTML=`${H}<th>週期</th><th>地點 / NPC</th><th>兌換或購買方式</th><th style="color:var(--ind)">2 角色每週產出</th><th style="color:var(--em)">3 角色每週產出</th>`;
   document.getElementById('tb-rt').innerHTML=RT.map(x=>{
