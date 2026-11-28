@@ -150,53 +150,53 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--em);cursor:pointe
 <script>
 const R=(a,b,c)=>new Array(a,b,c);
 const CRAFT=[
-  {id:'c1',cat:'加工金屬',name:'鋼錠',req:R(84,168,252),note:'新月佩劍12、重型弩12、蓮華治癒魔杖12、鎖甲靴12、厚皮甲靴6、厚布戰鬥服鞋子6、皮甲靴S12、戰鬥服鞋子S12'},
-  {id:'c2',cat:'加工皮革',name:'皮革+',req:R(42,84,126),note:'新月佩劍12、鎖甲靴6、厚皮甲靴12、鱗甲靴S12'},
-  {id:'c3',cat:'加工木材',name:'木材+',req:R(24,48,72),note:'重型弩12、蓮華治癒魔杖12'},
-  {id:'c4',cat:'加工金屬',name:'合金鋼錠',req:R(18,36,54),note:'鱗甲靴S（艾明馬夏 ×18）'},
-  {id:'c5',cat:'加工皮革',name:'高級皮革',req:R(18,36,54),note:'皮甲靴S（艾明馬夏 ×18）'},
-  {id:'c6',cat:'加工布料',name:'高級布料',req:R(18,36,54),note:'戰鬥服鞋子S（艾明馬夏 ×18）'},
-  {id:'c7',cat:'加工布料',name:'布料+',req:R(12,24,36),note:'厚布戰鬥服鞋子（庫漢 ×12）'},
-  {id:'c8',cat:'手工藝耗材',name:'分解的裝備零件',req:R(300,600,900),note:'魔法榴彈部件（單角繳交30個／單次產出5個，需做6次）'},
-  {id:'c9',cat:'手工藝耗材',name:'鍊金術碎屑',req:R(300,600,900),note:'魔法榴彈部件（單角繳交30個／單次產出5個，需做6次）'},
-  {id:'c10',cat:'採集原石',name:'石塊',req:R(90,180,270),note:'專業營火套組（堤爾克那，單角9組）'},
-  {id:'c11',cat:'採集木材',name:'樹枝',req:R(45,90,135),note:'專業營火套組（堤爾克那，單角9組）'},
-  {id:'c12',cat:'採集木材',name:'高級原木+',req:R(36,72,108),note:'專業營火套組（堤爾克那，單角9組）'},
-  {id:'c13',cat:'採集藥草',name:'魔力藥草',req:R(60,120,180),note:'魔法榴彈部件（單角繳交30個／單次產出5個，需做6次）'},
-  {id:'c14',cat:'副本/煉金',name:'峽谷的魔力石',req:R(6,12,18),note:'魔法榴彈部件（單角繳交30個／單次產出5個，需做6次）'}
+  {id:'c1',cat:'加工金屬',name:'鋼錠',req:R(84,168,252),lk:new Array({id:'cf3',b:1,p:2},{id:'cf4',b:1,p:2},{id:'cf5',b:1,p:2},{id:'cf6',b:1,p:2},{id:'cf7',b:1,p:1},{id:'cf8',b:1,p:1},{id:'cf10',b:1,p:2},{id:'cf11',b:1,p:2}),note:'新月佩劍12、重型弩12、蓮華治癒魔杖12、鎖甲靴12、厚皮甲靴6、厚布戰鬥服鞋子6、皮甲靴S12、戰鬥服鞋子S12'},
+  {id:'c2',cat:'加工皮革',name:'皮革+',req:R(42,84,126),lk:new Array({id:'cf3',b:1,p:2},{id:'cf6',b:1,p:1},{id:'cf7',b:1,p:2},{id:'cf9',b:1,p:2}),note:'新月佩劍12、鎖甲靴6、厚皮甲靴12、鱗甲靴S12'},
+  {id:'c3',cat:'加工木材',name:'木材+',req:R(24,48,72),lk:new Array({id:'cf4',b:1,p:2},{id:'cf5',b:1,p:2}),note:'重型弩12、蓮華治癒魔杖12'},
+  {id:'c4',cat:'加工金屬',name:'合金鋼錠',req:R(18,36,54),lk:new Array({id:'cf9',b:1,p:3}),note:'鱗甲靴S（艾明馬夏 ×18）'},
+  {id:'c5',cat:'加工皮革',name:'高級皮革',req:R(18,36,54),lk:new Array({id:'cf10',b:1,p:3}),note:'皮甲靴S（艾明馬夏 ×18）'},
+  {id:'c6',cat:'加工布料',name:'高級布料',req:R(18,36,54),lk:new Array({id:'cf11',b:1,p:3}),note:'戰鬥服鞋子S（艾明馬夏 ×18）'},
+  {id:'c7',cat:'加工布料',name:'布料+',req:R(12,24,36),lk:new Array({id:'cf8',b:1,p:2}),note:'厚布戰鬥服鞋子（庫漢 ×12）'},
+  {id:'c8',cat:'手工藝耗材',name:'分解的裝備零件',req:R(300,600,900),lk:new Array({id:'cf2',b:5,p:50}),note:'魔法榴彈部件（單角繳交30個／單次產出5個，需做6次）'},
+  {id:'c9',cat:'手工藝耗材',name:'鍊金術碎屑',req:R(300,600,900),lk:new Array({id:'cf2',b:5,p:50}),note:'魔法榴彈部件（單角繳交30個／單次產出5個，需做6次）'},
+  {id:'c10',cat:'採集原石',name:'石塊',req:R(90,180,270),lk:new Array({id:'cf1',b:1,p:10}),note:'專業營火套組（堤爾克那，單角9組）'},
+  {id:'c11',cat:'採集木材',name:'樹枝',req:R(45,90,135),lk:new Array({id:'cf1',b:1,p:5}),note:'專業營火套組（堤爾克那，單角9組）'},
+  {id:'c12',cat:'採集木材',name:'高級原木+',req:R(36,72,108),lk:new Array({id:'cf1',b:1,p:4}),note:'專業營火套組（堤爾克那，單角9組）'},
+  {id:'c13',cat:'採集藥草',name:'魔力藥草',req:R(60,120,180),lk:new Array({id:'cf2',b:5,p:10}),note:'魔法榴彈部件（單角繳交30個／單次產出5個，需做6次）'},
+  {id:'c14',cat:'副本/煉金',name:'峽谷的魔力石',req:R(6,12,18),lk:new Array({id:'cf2',b:5,p:1}),note:'魔法榴彈部件（單角繳交30個／單次產出5個，需做6次）'}
 ];
 const CRAFT_REC=[
-  {id:'cf1',town:'堤爾克那',name:'專業營火套組',req:R(9,18,27),mats:'樹枝 ×5、高級原木+ ×4、石塊 ×10',hasStock:false},
-  {id:'cf2',town:'堤爾克那',name:'魔法榴彈部件',req:R(30,60,90),mats:'分解的裝備零件 ×50、鍊金術碎屑 ×50、魔力藥草 ×10、峽谷的魔力石 ×1（單次產出5個）',hasStock:false},
-  {id:'cr1',town:'堤爾克那',name:'煎蛋',req:R(15,30,45),mats:'雞蛋 ×1、鹽 ×1',hasStock:true},
-  {id:'cf3',town:'杜巴頓',name:'新月佩劍',req:R(6,12,18),mats:'鋼錠 ×2、皮革+ ×2',hasStock:false},
-  {id:'cf4',town:'杜巴頓',name:'重型弩',req:R(6,12,18),mats:'木材+ ×2、鋼錠 ×2',hasStock:false},
-  {id:'cf5',town:'杜巴頓',name:'蓮華治癒魔杖',req:R(6,12,18),mats:'木材+ ×2、鋼錠 ×2',hasStock:false},
-  {id:'cr2',town:'杜巴頓',name:'蘋果汁',req:R(15,30,45),mats:'蘋果 ×4、藥草 ×2、裝水的瓶子 ×1、糖 ×2',hasStock:true},
-  {id:'cf6',town:'庫漢',name:'鎖甲靴',req:R(6,12,18),mats:'鋼錠 ×2、皮革+ ×1',hasStock:false},
-  {id:'cf7',town:'庫漢',name:'厚皮甲靴',req:R(6,12,18),mats:'皮革+ ×2、鋼錠 ×1',hasStock:false},
-  {id:'cf8',town:'庫漢',name:'厚布戰鬥服鞋子',req:R(6,12,18),mats:'布料+ ×2、鋼錠 ×1',hasStock:false},
-  {id:'cf9',town:'艾明馬夏',name:'鱗甲靴S',req:R(6,12,18),mats:'合金鋼錠 ×3、皮革+ ×2',hasStock:false},
-  {id:'cf10',town:'艾明馬夏',name:'皮甲靴S',req:R(6,12,18),mats:'高級皮革 ×3、鋼錠 ×2',hasStock:false},
-  {id:'cf11',town:'艾明馬夏',name:'戰鬥服鞋子S',req:R(6,12,18),mats:'高級布料 ×3、鋼錠 ×2',hasStock:false},
-  {id:'cr3',town:'艾明馬夏',name:'美乃滋炒肉',req:R(15,30,45),mats:'肉 ×4、高麗菜 ×1、美乃滋 ×1',hasStock:true},
-  {id:'cr4',town:'班克爾',name:'烤整顆馬鈴薯',req:R(15,30,45),mats:'馬鈴薯 ×4、藥草 ×2、糖 ×2',hasStock:true}
+  {id:'cf1',town:'堤爾克那',name:'專業營火套組',req:R(9,18,27),mats:'樹枝 ×5、高級原木+ ×4、石塊 ×10'},
+  {id:'cf2',town:'堤爾克那',name:'魔法榴彈部件',req:R(30,60,90),mats:'分解的裝備零件 ×50、鍊金術碎屑 ×50、魔力藥草 ×10、峽谷的魔力石 ×1（單次產出5個）'},
+  {id:'cr1',town:'堤爾克那',name:'煎蛋',req:R(15,30,45),mats:'雞蛋 ×1、鹽 ×1'},
+  {id:'cf3',town:'杜巴頓',name:'新月佩劍',req:R(6,12,18),mats:'鋼錠 ×2、皮革+ ×2'},
+  {id:'cf4',town:'杜巴頓',name:'重型弩',req:R(6,12,18),mats:'木材+ ×2、鋼錠 ×2'},
+  {id:'cf5',town:'杜巴頓',name:'蓮華治癒魔杖',req:R(6,12,18),mats:'木材+ ×2、鋼錠 ×2'},
+  {id:'cr2',town:'杜巴頓',name:'蘋果汁',req:R(15,30,45),mats:'蘋果 ×4、藥草 ×2、裝水的瓶子 ×1、糖 ×2'},
+  {id:'cf6',town:'庫漢',name:'鎖甲靴',req:R(6,12,18),mats:'鋼錠 ×2、皮革+ ×1'},
+  {id:'cf7',town:'庫漢',name:'厚皮甲靴',req:R(6,12,18),mats:'皮革+ ×2、鋼錠 ×1'},
+  {id:'cf8',town:'庫漢',name:'厚布戰鬥服鞋子',req:R(6,12,18),mats:'布料+ ×2、鋼錠 ×1'},
+  {id:'cf9',town:'艾明馬夏',name:'鱗甲靴S',req:R(6,12,18),mats:'合金鋼錠 ×3、皮革+ ×2'},
+  {id:'cf10',town:'艾明馬夏',name:'皮甲靴S',req:R(6,12,18),mats:'高級皮革 ×3、鋼錠 ×2'},
+  {id:'cf11',town:'艾明馬夏',name:'戰鬥服鞋子S',req:R(6,12,18),mats:'高級布料 ×3、鋼錠 ×2'},
+  {id:'cr3',town:'艾明馬夏',name:'美乃滋炒肉',req:R(15,30,45),mats:'肉 ×4、高麗菜 ×1、美乃滋 ×1'},
+  {id:'cr4',town:'班克爾',name:'烤整顆馬鈴薯',req:R(15,30,45),mats:'馬鈴薯 ×4、藥草 ×2、糖 ×2'}
 ];
 const COOK=[
-  {id:'k1',cat:'採集／狩獵',name:'蘋果',req:R(60,120,180),note:'料理卷軸 60（蘋果汁）'},
-  {id:'k2',cat:'採集／狩獵',name:'肉',req:R(60,120,180),note:'料理卷軸 60（美乃滋炒肉）'},
-  {id:'k3',cat:'採集／狩獵',name:'馬鈴薯',req:R(172,344,516),note:'料理卷軸 60 ＋ 炒蔬菜×14 需 112'},
-  {id:'k4',cat:'通用採集',name:'藥草',req:R(109,218,327),note:'料理卷軸 60 ＋ 蒸蛤蜊×7 需 21 ＋ 炒蔬菜×14 需 28'},
-  {id:'k5',cat:'雜貨／加工',name:'糖',req:R(80,160,240),note:'料理卷軸 60 ＋ 鮮奶油(10次) 需 20'},
-  {id:'k6',cat:'採集／狩獵',name:'雞蛋',req:R(75,150,225),note:'料理卷軸 15（煎蛋）＋ 鮮奶油(10次) 需 60'},
-  {id:'k7',cat:'採集／商店',name:'高麗菜',req:R(99,198,297),note:'料理卷軸 15 ＋ 炒蔬菜×14 需 84'},
-  {id:'k8',cat:'通用採集',name:'裝水的瓶子',req:R(50,100,150),note:'料理卷軸 15 ＋ 蒸蛤蜊×7 需 35'},
-  {id:'k9',cat:'雜貨／加工',name:'鹽',req:R(15,30,45),note:'料理卷軸 15（煎蛋用，食品店限購）'},
-  {id:'k10',cat:'雜貨／加工',name:'美乃滋',req:R(15,30,45),note:'料理卷軸 15（雞蛋+油+醋加工）'},
-  {id:'k11',cat:'採集／海邊',name:'貝類',req:R(70,140,210),note:'每日蒸蛤蜊×1（每週 7 份 × 10）'},
-  {id:'k12',cat:'採集／果樹',name:'檸檬',req:R(28,56,84),note:'每日蒸蛤蜊×1（每週 7 份 × 4）'},
-  {id:'k13',cat:'採集／農田',name:'洋蔥',req:R(42,84,126),note:'每日炒蔬菜×2（每週 14 份 × 3）'},
-  {id:'k14',cat:'採集／牧場',name:'牛奶',req:R(120,240,360),note:'每日鮮奶油×4（每週 28 份需加工 10 次 × 12）'}
+  {id:'k1',cat:'採集／狩獵',name:'蘋果',req:R(60,120,180),lk:new Array({id:'cr2',b:1,p:4}),note:'料理卷軸 60（蘋果汁）'},
+  {id:'k2',cat:'採集／狩獵',name:'肉',req:R(60,120,180),lk:new Array({id:'cr3',b:1,p:4}),note:'料理卷軸 60（美乃滋炒肉）'},
+  {id:'k3',cat:'採集／狩獵',name:'馬鈴薯',req:R(172,344,516),lk:new Array({id:'cr4',b:1,p:4},{id:'rc2',b:1,p:8}),note:'料理卷軸 60 ＋ 炒蔬菜×14 需 112'},
+  {id:'k4',cat:'通用採集',name:'藥草',req:R(109,218,327),lk:new Array({id:'cr2',b:1,p:2},{id:'cr4',b:1,p:2},{id:'rc1',b:1,p:3},{id:'rc2',b:1,p:2}),note:'料理卷軸 60 ＋ 蒸蛤蜊×7 需 21 ＋ 炒蔬菜×14 需 28'},
+  {id:'k5',cat:'雜貨／加工',name:'糖',req:R(80,160,240),lk:new Array({id:'cr2',b:1,p:2},{id:'cr4',b:1,p:2},{id:'rc3',b:3,p:2}),note:'料理卷軸 60 ＋ 鮮奶油(10次) 需 20'},
+  {id:'k6',cat:'採集／狩獵',name:'雞蛋',req:R(75,150,225),lk:new Array({id:'cr1',b:1,p:1},{id:'rc3',b:3,p:6}),note:'料理卷軸 15（煎蛋）＋ 鮮奶油(10次) 需 60'},
+  {id:'k7',cat:'採集／商店',name:'高麗菜',req:R(99,198,297),lk:new Array({id:'cr3',b:1,p:1},{id:'rc2',b:1,p:6}),note:'料理卷軸 15 ＋ 炒蔬菜×14 需 84'},
+  {id:'k8',cat:'通用採集',name:'裝水的瓶子',req:R(50,100,150),lk:new Array({id:'cr2',b:1,p:1},{id:'rc1',b:1,p:5}),note:'料理卷軸 15 ＋ 蒸蛤蜊×7 需 35'},
+  {id:'k9',cat:'雜貨／加工',name:'鹽',req:R(15,30,45),lk:new Array({id:'cr1',b:1,p:1}),note:'料理卷軸 15（煎蛋用，食品店限購）'},
+  {id:'k10',cat:'雜貨／加工',name:'美乃滋',req:R(15,30,45),lk:new Array({id:'cr3',b:1,p:1}),note:'料理卷軸 15（雞蛋+油+醋加工）'},
+  {id:'k11',cat:'採集／海邊',name:'貝類',req:R(70,140,210),lk:new Array({id:'rc1',b:1,p:10}),note:'每日蒸蛤蜊×1（每週 7 份 × 10）'},
+  {id:'k12',cat:'採集／果樹',name:'檸檬',req:R(28,56,84),lk:new Array({id:'rc1',b:1,p:4}),note:'每日蒸蛤蜊×1（每週 7 份 × 4）'},
+  {id:'k13',cat:'採集／農田',name:'洋蔥',req:R(42,84,126),lk:new Array({id:'rc2',b:1,p:3}),note:'每日炒蔬菜×2（每週 14 份 × 3）'},
+  {id:'k14',cat:'採集／牧場',name:'牛奶',req:R(120,240,360),lk:new Array({id:'rc3',b:3,p:12}),note:'每日鮮奶油×4（每週 28 份需加工 10 次 × 12）'}
 ];
 const REC=[
   {id:'rc1',name:'蒸蛤蜊 ×1',req:R(7,14,21),mats:'貝類 ×10、裝水的瓶子 ×5、檸檬 ×4、藥草 ×3',use:'杜加德走廊 — 瓦爾特每日換音樂盒（換 6 張皮革）'},
@@ -270,11 +270,19 @@ function render(){
   const c=st.c,ci=c-1,cl=c===1?'單角':`${c}角`,H=ch(c);
   document.getElementById('s-char').textContent=`${c} 角色`;
   document.querySelectorAll('.char-btn').forEach(b=>b.classList.toggle('active',+b.dataset.chars===c));
+  const effNeed=(x)=>{
+    const br=x.req[ci];
+    if(!x.lk)return{br,svR:0,adj:br};
+    let svR=0;
+    x.lk.forEach(l=>{const t=CRAFT_REC.concat(REC).find(i=>i.id===l.id);if(t)svR+=Math.floor(Math.min(t.req[ci],gs(l.id))/l.b)*l.p});
+    return{br,svR,adj:Math.max(0,br-svR)};
+  };
   const rMat=(thId,tbId,arr,h3)=>{
     document.getElementById(thId).innerHTML=`${H}<th>分類</th><th>名稱</th><th class="tr">${c}角色需求</th><th class="tc bgs">現有庫存</th><th class="tr" style="color:var(--rs)">目前尚缺</th><th>${h3}</th>`;
     document.getElementById(tbId).innerHTML=arr.map(x=>{
-      const r=x.req[ci],s=gs(x.id),l=Math.max(0,r-s),k=cc(x.id,c);
-      return`<tr class="${k.ok?'done':''}">${k.h}<td class="nt">${x.cat}</td><td><b>${x.name}</b></td><td class="tr hl">${r}</td><td class="tc bgs ns"><input type="number" min="0" data-s="${x.id}" value="${s}"></td><td class="tr ${l>0?'lp':'lz'}">${l}</td><td class="nt">${x.note}</td></tr>`;
+      const {svR,adj}=effNeed(x),s=gs(x.id),l=Math.max(0,adj-s),k=cc(x.id,c);
+      const reqHtml=svR>0?`${adj} <span style="font-size:13px;color:var(--em)">(-${svR})</span>`:`${adj}`;
+      return`<tr class="${k.ok?'done':''}">${k.h}<td class="nt">${x.cat}</td><td><b>${x.name}</b></td><td class="tr hl">${reqHtml}</td><td class="tc bgs ns"><input type="number" min="0" data-s="${x.id}" value="${s}"></td><td class="tr ${l>0?'lp':'lz'}">${l}</td><td class="nt">${x.note}</td></tr>`;
     }).join('');
   };
   rMat('th-craft','tb-craft',CRAFT,'主要用途 / 備註');
@@ -282,8 +290,7 @@ function render(){
   document.getElementById('th-crec-craft').innerHTML=`${H}<th>城鎮</th><th>製作卷軸</th><th class="tr">${c}角繳交</th><th class="tc bgs">成品庫存(扣原料)</th><th>所需材料明細</th>`;
   document.getElementById('tb-crec-craft').innerHTML=CRAFT_REC.map(x=>{
     const r=x.req[ci],s=gs(x.id),k=cc(x.id,c);
-    const stkTd=x.hasStock?`<td class="tc bgs ns"><input type="number" min="0" data-s="${x.id}" value="${s}"></td>`:`<td class="tc nt">—</td>`;
-    return`<tr class="${k.ok?'done':''}">${k.h}<td>${x.town}</td><td style="font-weight:700;color:var(--ambd)">${x.name}</td><td class="tr hl">${r}</td>${stkTd}<td><b>${x.mats}</b></td></tr>`;
+    return`<tr class="${k.ok?'done':''}">${k.h}<td>${x.town}</td><td style="font-weight:700;color:var(--ambd)">${x.name}</td><td class="tr hl">${r}</td><td class="tc bgs ns"><input type="number" min="0" data-s="${x.id}" value="${s}"></td><td><b>${x.mats}</b></td></tr>`;
   }).join('');
   document.getElementById('th-rec').innerHTML=`${H}<th>料理成品</th><th class="tr">${c}角每週需求</th><th class="tc bgs">成品現有庫存</th><th>單次製作所需食材</th><th>對應 NPC 兌換用途</th>`;
   document.getElementById('tb-rec').innerHTML=REC.map(x=>{
@@ -294,7 +301,14 @@ function render(){
   document.getElementById('tb-raw').innerHTML=RAW.map(x=>{
     const br=x.req[ci];let svR=0;
     const allItems=[].concat(CRAFT,CRAFT_REC,COOK,REC);
-    x.lk.forEach(l=>{const t=allItems.find(i=>i.id===l.id);if(t)svR+=Math.floor(Math.min(t.req[ci],gs(l.id))/l.b)*l.p});
+    x.lk.forEach(l=>{
+      const t=allItems.find(i=>i.id===l.id);
+      if(t){
+        const subSaved=effNeed(t).svR;
+        const effectiveStock=Math.min(t.req[ci],gs(l.id)+subSaved);
+        svR+=Math.floor(effectiveStock/l.b)*l.p;
+      }
+    });
     const adj=Math.max(0,br-svR),rs=gs(x.id),fl=Math.max(0,adj-rs),k=cc(x.id,c);
     return`<tr class="${k.ok?'done':''}">${k.h}<td class="nt">${x.src}</td><td><b>${x.name}</b></td><td class="tr">${br}</td><td class="tr" style="font-weight:700;color:var(--ind)">${adj}${svR>0?` <span style="font-size:13px;color:var(--em)">(-${svR})</span>`:''}</td><td class="tc bgs ns"><input type="number" min="0" data-s="${x.id}" value="${rs}"></td><td class="tr ${fl>0?'lp':'lz'}">${fl}</td><td class="nt">${x.d}</td></tr>`;
   }).join('');
