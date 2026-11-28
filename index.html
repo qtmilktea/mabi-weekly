@@ -185,31 +185,31 @@ const EQUIP=[
   {id:'e13',cat:'營火製作',name:'專業營火套組（每角3組）',town:'堤爾克那',mats:'石塊、樹枝、高級原木+'}
 ];
 const COOK=[
-  {id:'k1',cat:'採集／狩獵',name:'蘋果',req:p3('60/120/180'),note:'料理卷軸 60（蘋果汁）'},
-  {id:'k2',cat:'採集／狩獵',name:'肉',req:p3('60/120/180'),note:'料理卷軸 60（美乃滋炒肉）'},
-  {id:'k3',cat:'採集／狩獵',name:'馬鈴薯',req:p3('172/344/516'),note:'料理卷軸 60 ＋ 炒蔬菜×14 需 112'},
-  {id:'k4',cat:'通用採集',name:'藥草',req:p3('109/218/327'),note:'料理卷軸 60 ＋ 蒸蛤蜊×7 需 21 ＋ 炒蔬菜×14 需 28'},
-  {id:'k5',cat:'雜貨／加工',name:'糖',req:p3('80/160/240'),note:'料理卷軸 60 ＋ 鮮奶油(10次) 需 20'},
-  {id:'k6',cat:'採集／狩獵',name:'雞蛋',req:p3('75/150/225'),note:'料理卷軸 15（煎蛋）＋ 鮮奶油(10次) 需 60'},
-  {id:'k7',cat:'採集／商店',name:'高麗菜',req:p3('99/198/297'),note:'料理卷軸 15 ＋ 炒蔬菜×14 需 84'},
-  {id:'k8',cat:'通用採集',name:'裝水的瓶子',req:p3('50/100/150'),note:'料理卷軸 15 ＋ 蒸蛤蜊×7 需 35'},
-  {id:'k9',cat:'雜貨／加工',name:'鹽',req:p3('15/30/45'),note:'料理卷軸 15（煎蛋用，食品店限購）'},
-  {id:'k10',cat:'雜貨／加工',name:'美乃滋',req:p3('15/30/45'),note:'料理卷軸 15（雞蛋+油+醋加工）'},
-  {id:'k11',cat:'採集／海邊',name:'貝類',req:p3('70/140/210'),note:'每日蒸蛤蜊×1（每週 7 份 × 10）'},
-  {id:'k12',cat:'採集／果樹',name:'檸檬',req:p3('28/56/84'),note:'每日蒸蛤蜊×1（每週 7 份 × 4）'},
-  {id:'k13',cat:'採集／農田',name:'洋蔥',req:p3('42/84/126'),note:'每日炒蔬菜×2（每週 14 份 × 3）'},
-  {id:'k14',cat:'採集／牧場',name:'牛奶',req:p3('120/240/360'),note:'每日鮮奶油×4（每週 28 份需加工 10 次 × 12）'}
+  {id:'k1',cat:'採集／狩獵',name:'蘋果',req:new Array(60,120,180),lk:[{id:'cr2',b:1,p:4}],note:'料理卷軸 60（蘋果汁）'},
+  {id:'k2',cat:'採集／狩獵',name:'肉',req:new Array(60,120,180),lk:[{id:'cr3',b:1,p:4}],note:'料理卷軸 60（美乃滋炒肉）'},
+  {id:'k3',cat:'採集／狩獵',name:'馬鈴薯',req:new Array(172,344,516),lk:[{id:'cr4',b:1,p:4},{id:'rc2',b:1,p:8}],note:'料理卷軸 60（烤整顆馬鈴薯）＋ 炒蔬菜×14 需 112'},
+  {id:'k4',cat:'通用採集',name:'藥草',req:new Array(109,218,327),lk:[{id:'cr2',b:1,p:2},{id:'cr4',b:1,p:2},{id:'rc1',b:1,p:3},{id:'rc2',b:1,p:2}],note:'料理卷軸 60（蘋果汁30+烤馬鈴薯30）＋ 蒸蛤蜊×7 需 21 ＋ 炒蔬菜×14 需 28'},
+  {id:'k5',cat:'雜貨／加工',name:'糖',req:new Array(80,160,240),lk:[{id:'cr2',b:1,p:2},{id:'cr4',b:1,p:2},{id:'rc3',b:3,p:2}],note:'料理卷軸 60（蘋果汁30+烤馬鈴薯30）＋ 鮮奶油(10次) 需 20'},
+  {id:'k6',cat:'採集／狩獵',name:'雞蛋',req:new Array(75,150,225),lk:[{id:'cr1',b:1,p:1},{id:'rc3',b:3,p:6}],note:'料理卷軸 15（煎蛋）＋ 鮮奶油(10次) 需 60'},
+  {id:'k7',cat:'採集／商店',name:'高麗菜',req:new Array(99,198,297),lk:[{id:'cr3',b:1,p:1},{id:'rc2',b:1,p:6}],note:'料理卷軸 15（美乃滋炒肉）＋ 炒蔬菜×14 需 84'},
+  {id:'k8',cat:'通用採集',name:'裝水的瓶子',req:new Array(50,100,150),lk:[{id:'cr2',b:1,p:1},{id:'rc1',b:1,p:5}],note:'料理卷軸 15（蘋果汁）＋ 蒸蛤蜊×7 需 35'},
+  {id:'k9',cat:'雜貨／加工',name:'鹽',req:new Array(15,30,45),lk:[{id:'cr1',b:1,p:1}],note:'料理卷軸 15（煎蛋用，食品店限購）'},
+  {id:'k10',cat:'雜貨／加工',name:'美乃滋',req:new Array(15,30,45),lk:[{id:'cr3',b:1,p:1}],note:'料理卷軸 15（美乃滋炒肉，雞蛋+油+醋加工）'},
+  {id:'k11',cat:'採集／海邊',name:'貝類',req:new Array(70,140,210),lk:[{id:'rc1',b:1,p:10}],note:'每日蒸蛤蜊×1（每週 7 份 × 10）'},
+  {id:'k12',cat:'採集／果樹',name:'檸檬',req:new Array(28,56,84),lk:[{id:'rc1',b:1,p:4}],note:'每日蒸蛤蜊×1（每週 7 份 × 4）'},
+  {id:'k13',cat:'採集／農田',name:'洋蔥',req:new Array(42,84,126),lk:[{id:'rc2',b:1,p:3}],note:'每日炒蔬菜×2（每週 14 份 × 3）'},
+  {id:'k14',cat:'採集／牧場',name:'牛奶',req:new Array(120,240,360),lk:[{id:'rc3',b:3,p:12}],note:'每日鮮奶油×4（每週 28 份需加工 10 次 × 12）'}
 ];
 const REC=[
   {id:'rc1',name:'蒸蛤蜊 ×1',req:p3('7/14/21'),mats:'貝類 ×10、裝水的瓶子 ×5、檸檬 ×4、藥草 ×3',use:'杜加德走廊 — 瓦爾特每日換音樂盒（換 6 張皮革）'},
   {id:'rc2',name:'炒蔬菜 ×1',req:p3('14/28/42'),mats:'馬鈴薯 ×8、洋蔥 ×3、高麗菜 ×6、藥草 ×2',use:'杜加德走廊 — 艾爾文每日換 4 高級木材（每日 2 次）'},
   {id:'rc3',name:'鮮奶油 ×3',req:p3('28/56/84'),mats:'牛奶 ×12、雞蛋 ×6、糖 ×2',use:'杜巴頓 — 格莉娜每日 4 鮮奶油換 1 蘋果奶茶（每週 28 個）'}
 ];
-  const CREC=[
-  {id:'cr1',price:'300',name:'煎蛋 ×1',req:[15,30,45],mats:'雞蛋 ×1、鹽 ×1',skill:'料理 Lv.1 / 食物製作台 Lv.1'},
-  {id:'cr2',price:'480',name:'蘋果汁 ×1',req:[15,30,45],mats:'蘋果 ×4、藥草 ×2、裝水的瓶子 ×1、糖 ×2',skill:'料理 Lv.1 / 食物製作台 Lv.1'},
-  {id:'cr3',price:'1,000',name:'美乃滋炒肉 ×1',req:[15,30,45],mats:'肉 ×4、高麗菜 ×1、美乃滋 ×1',skill:'料理 Lv.1 / 食物製作台 Lv.1'},
-  {id:'cr4',price:'1,000',name:'烤整顆馬鈴薯 ×1',req:[15,30,45],mats:'馬鈴薯 ×4、藥草 ×2、糖 ×2',skill:'料理 Lv.1 / 食物製作台 Lv.1'}
+ const CREC=[
+  {id:'cr1',price:'300',name:'煎蛋 ×1',req:new Array(15,30,45),mats:'雞蛋 ×1、鹽 ×1',skill:'料理 Lv.1 / 食物製作台 Lv.1'},
+  {id:'cr2',price:'480',name:'蘋果汁 ×1',req:new Array(15,30,45),mats:'蘋果 ×4、藥草 ×2、裝水的瓶子 ×1、糖 ×2',skill:'料理 Lv.1 / 食物製作台 Lv.1'},
+  {id:'cr3',price:'1,000',name:'美乃滋炒肉 ×1',req:new Array(15,30,45),mats:'肉 ×4、高麗菜 ×1、美乃滋 ×1',skill:'料理 Lv.1 / 食物製作台 Lv.1'},
+  {id:'cr4',price:'1,000',name:'烤整顆馬鈴薯 ×1',req:new Array(15,30,45),mats:'馬鈴薯 ×4、藥草 ×2、糖 ×2',skill:'料理 Lv.1 / 食物製作台 Lv.1'}
 ];
 const RAW=[
   {id:'r1',src:'採礦(鐵)',name:'鐵礦石',req:new Array(60,120,180),lk:[{id:'c1',b:3,p:10},{id:'c4',b:3,p:10}],d:'受鋼錠、合金鋼錠扣減'},
@@ -282,8 +282,10 @@ function render(){
   const rMat=(thId,tbId,arr,h3)=>{
     document.getElementById(thId).innerHTML=`${H}<th>分類</th><th>名稱</th><th class="tr">${c}角色需求</th><th class="tc bgs">現有庫存</th><th class="tr" style="color:var(--rs)">目前尚缺</th><th>${h3}</th>`;
     document.getElementById(tbId).innerHTML=arr.map(x=>{
-      const r=x.req[ci],s=gs(x.id),l=Math.max(0,r-s),k=cc(x.id,c);
-      return`<tr class="${k.ok?'done':''}">${k.h}<td class="nt">${x.cat}</td><td><b>${x.name}</b></td><td class="tr hl">${r}</td><td class="tc bgs ns"><input type="number" min="0" data-s="${x.id}" value="${s}"></td><td class="tr ${l>0?'lp':'lz'}">${l}</td><td class="nt">${x.note}</td></tr>`;
+      let r=x.req[ci],svR=0;
+      if(x.lk){x.lk.forEach(l=>{const t=[...REC,...CREC].find(i=>i.id===l.id);if(t)svR+=Math.floor(Math.min(t.req[ci],gs(l.id))/l.b)*l.p});}
+      const adj=Math.max(0,r-svR),s=gs(x.id),l=Math.max(0,adj-s),k=cc(x.id,c);
+      return`<tr class="${k.ok?'done':''}">${k.h}<td class="nt">${x.cat}</td><td><b>${x.name}</b></td><td class="tr hl">${adj}${svR>0?` <span style="font-size:13px;color:var(--em)">(-${svR})</span>`:''}</td><td class="tc bgs ns"><input type="number" min="0" data-s="${x.id}" value="${s}"></td><td class="tr ${l>0?'lp':'lz'}">${l}</td><td class="nt">${x.note}</td></tr>`;
     }).join('');
   };
   rMat('th-craft','tb-craft',CRAFT,'主要用途 / 備註');
@@ -306,7 +308,7 @@ function render(){
   document.getElementById('th-raw').innerHTML=`${H}<th>原料來源</th><th>底層原料名稱</th><th class="tr">${c}角滿配</th><th class="tr" style="color:var(--ind)">換算尚需(扣成品)</th><th class="tc bgs">底層庫存</th><th class="tr" style="color:var(--rs)">最終尚缺</th><th>連動說明</th>`;
   document.getElementById('tb-raw').innerHTML=RAW.map(x=>{
     const br=x.req[ci];let svR=0;
-    x.lk.forEach(l=>{const t=[...CRAFT,...COOK,...REC,...CREC].find(i=>i.id===l.id);if(t)svR+=Math.floor(Math.min(t.req[ci],gs(l.id))/l.b)*l.p});
+    x.lk.forEach(l=>{const t=[...CRAFT,...COOK,...REC].find(i=>i.id===l.id);if(t)svR+=Math.floor(Math.min(t.req[ci],gs(l.id))/l.b)*l.p});
     const adj=Math.max(0,br-svR),rs=gs(x.id),fl=Math.max(0,adj-rs),k=cc(x.id,c);
     return`<tr class="${k.ok?'done':''}">${k.h}<td class="nt">${x.src}</td><td><b>${x.name}</b></td><td class="tr">${br}</td><td class="tr" style="font-weight:700;color:var(--ind)">${adj}${svR>0?` <span style="font-size:13px;color:var(--em)">(-${svR})</span>`:''}</td><td class="tc bgs ns"><input type="number" min="0" data-s="${x.id}" value="${rs}"></td><td class="tr ${fl>0?'lp':'lz'}">${fl}</td><td class="nt">${x.d}</td></tr>`;
   }).join('');
@@ -338,4 +340,3 @@ document.querySelector(`.tab-btn[data-tab="${st.t}"]`)?.click();
 </script>
 </body>
 </html>
-
