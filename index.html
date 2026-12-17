@@ -141,6 +141,7 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--em);cursor:pointe
     </section>
   </main>
 </div>
+
 <script>
 const R=(a,b,c)=>new Array(a,b,c);
 const CRAFT=new Array(
@@ -260,10 +261,10 @@ function render(){
   };
   renderRec('th-rec-1','tb-rec-1');
   renderRec('th-rec-2','tb-rec-2');
-  document.getElementById('th-scr').innerHTML=`${H}<th>對應城鎮</th><th>卷軸名稱</th><th class="tr">單張採集數量</th><th class="tr">${cl}採集總數</th><th class="tc bgs">現有庫存</th><th class="tr" style="color:var(--rs)">${c}角色尚缺</th>`;
+  document.getElementById('th-scr').innerHTML=`${H}<th>對應城鎮</th><th>卷軸名稱</th><th class="tr">${cl}採集總數</th><th class="tc bgs">現有庫存</th><th class="tr" style="color:var(--rs)">${c}角色尚缺</th>`;
   document.getElementById('tb-scr').innerHTML=SCR.map(x=>{
     const r=x.req[ci],s=gs(x.id),l=Math.max(0,r-s),k=cc(x.id,c);
-    return`<tr class="${k.ok?'done':''}">${k.h}<td>${x.tw}</td><td><b>${x.nm}</b></td><td class="tr nt">30</td><td class="tr hl">${r}</td><td class="tc bgs ns"><input type="number" min="0" data-s="${x.id}" value="${s}"></td><td class="tr ${l>0?'lp':'lz'}">${l}</td></tr>`;
+    return`<tr class="${k.ok?'done':''}">${k.h}<td>${x.tw}</td><td><b>${x.nm}</b></td><td class="tr hl">${r}</td><td class="tc bgs ns"><input type="number" min="0" data-s="${x.id}" value="${s}"></td><td class="tr ${l>0?'lp':'lz'}">${l}</td></tr>`;
   }).join('');
   document.getElementById('th-rt').innerHTML=`${H}<th>刷新週期</th><th>兌換地點 / NPC</th><th>兌換條件</th><th style="color:var(--ambd)">單角獲得材料</th><th style="color:var(--ind)">2角色每週總產出</th><th style="color:var(--em)">3角色每週總產出</th>`;
   document.getElementById('tb-rt').innerHTML=RT.map(x=>{
@@ -288,4 +289,3 @@ document.querySelector(`.tab-btn[data-tab="${st.t}"]`)?.click();
 </script>
 </body>
 </html>
-
