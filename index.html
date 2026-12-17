@@ -84,14 +84,12 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--em);cursor:pointe
     <div class="brand">
       <span class="badge">Mabinogi Mobile</span>
       <h1>每週材料與卷軸計算機</h1>
-      <p>1~3角色獨立打勾・加工連動扣減</p>
+      <p>1~3角色獨立打勾・成品連動扣減</p>
     </div>
     <nav>
       <button data-tab="craft" class="tab-btn active"><span>⚔️ 製作卷軸材料總表</span><span class="tab-badge">14</span></button>
       <button data-tab="cook" class="tab-btn"><span>🍳 料理卷軸食材總表</span><span class="tab-badge">10</span></button>
-      <button data-tab="raw" class="tab-btn"><span>⛏️ 底層原料拆解</span><span class="tab-badge">19</span></button>
-      <button data-tab="scrolls" class="tab-btn"><span>📜 18項採集卷軸清單</span><span class="tab-badge">18</span></button>
-      <button data-tab="route" class="tab-btn"><span>🗺️ 無痛囤積與兌換路線</span><span class="tab-badge">4</span></button>
+      <button data-tab="route" class="tab-btn"><span>📜 採集卷軸與囤積路線</span><span class="tab-badge">4</span></button>
     </nav>
   </div>
   <div class="sfoot">
@@ -116,40 +114,36 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--em);cursor:pointe
   </div></header>
   <main>
     <section id="tab-craft" class="tab-panel active">
-      <div class="icard"><div><h2>每週製作卷軸材料總表</h2><p>填入現有庫存自動算尚缺，並扣減底層原料。</p></div><div class="pill">加工連動：鋼錠、皮革+、木材+、合金鋼錠、高級皮革、高級布料、布料+</div></div>
+      <div class="icard"><div><h2>《瑪奇 Mobile》製作卷軸材料總表（1 / 2 / 3 角色對照）</h2><p>填入現有庫存自動計算尚缺；下方填入成品庫存也會自動扣減材料需求。</p></div><div class="pill">已開放 11 項製作卷軸・支援成品連動扣減</div></div>
       <div class="tcard"><table><thead><tr id="th-craft"></tr></thead><tbody id="tb-craft"></tbody></table></div>
 
-      <h3 style="font-size:17px">📜 製作卷軸單項配方明細（已開放 11 項，填入成品庫存可連動扣減材料）</h3>
+      <h3 style="font-size:17px">📜 製作卷軸單項配方明細（已開放 11 項）</h3>
       <div class="tcard"><table><thead><tr id="th-crec-craft"></tr></thead><tbody id="tb-crec-craft"></tbody></table></div>
-    </section>
 
-    <section id="tab-cook" class="tab-panel">
-      <div class="icard"><div><h2>每週料理卷軸食材總表（5道料理）</h2><p>已計入料理卷軸與採集卷軸共用食材（馬鈴薯、雞蛋），填入現有庫存自動計算尚缺。</p></div></div>
-      <div class="tcard"><table><thead><tr id="th-cook"></tr></thead><tbody id="tb-cook"></tbody></table></div>
+      <h3 style="font-size:17px">📋 料理卷軸單項配方明細（單角買滿3張＝15份）</h3>
+      <div class="tcard"><table><thead><tr id="th-rec-1"></tr></thead><tbody id="tb-rec-1"></tbody></table></div>
 
-      <h3 style="font-size:17px">📋 料理卷軸單項配方明細（單角買滿 3 張＝15 份，填入成品庫存可連動扣減食材）</h3>
-      <div class="tcard"><table><thead><tr id="th-rec"></tr></thead><tbody id="tb-rec"></tbody></table></div>
-    </section>
-
-    <section id="tab-raw" class="tab-panel">
-      <div class="icard"><div><h2>底層採集與商店原料拆解表</h2><p>依加工產出比例精算，自動扣減製作材料與料理成品庫存。</p></div></div>
-      <div class="tcard"><table><thead><tr id="th-raw"></tr></thead><tbody id="tb-raw"></tbody></table></div>
-    </section>
-
-    <section id="tab-scrolls" class="tab-panel">
-      <div class="icard"><div><h2>採集／採礦卷軸清單、單張採集數量與統計（18項）</h2><p>每角單張採集數量 30：單角 30 / 2角 60 / 3角 90。</p></div></div>
+      <h3 style="font-size:17px">📜 採集／採礦卷軸清單、單張採集數量與金幣統計（18項）</h3>
       <div class="tcard"><table><thead><tr id="th-scr"></tr></thead><tbody id="tb-scr"></tbody></table></div>
     </section>
 
+    <section id="tab-cook" class="tab-panel">
+      <div class="icard"><div><h2>料理卷軸食材總表（5道料理）</h2><p>已計入料理卷軸與採集卷軸共用食材（馬鈴薯、雞蛋），填入現有庫存自動計算尚缺。</p></div></div>
+      <div class="tcard"><table><thead><tr id="th-cook"></tr></thead><tbody id="tb-cook"></tbody></table></div>
+
+      <h3 style="font-size:17px">📋 料理卷軸單項配方明細（單角買滿3張＝15份）</h3>
+      <div class="tcard"><table><thead><tr id="th-rec-2"></tr></thead><tbody id="tb-rec-2"></tbody></table></div>
+    </section>
+
     <section id="tab-route" class="tab-panel">
-      <div class="icard"><div><h2>每日／每週素材無痛囤積路線（1 / 2 / 3 角色對照）</h2><p>透過每日 NPC 兌換與雜貨店限購累積關鍵素材。</p></div></div>
+      <div class="icard"><div><h2>每日／每週素材無痛囤積路線（2 角色 vs 3 角色）</h2><p>透過每日 NPC 兌換與雜貨店限購累積關鍵素材。</p></div></div>
       <div class="tcard"><table><thead><tr id="th-rt"></tr></thead><tbody id="tb-rt"></tbody></table></div>
     </section>
   </main>
 </div>
 <script>
 const R=(a,b,c)=>new Array(a,b,c);
-const CRAFT=[
+const CRAFT=new Array(
   {id:'c1',cat:'加工金屬',name:'鋼錠',req:R(28,56,84),lk:new Array({id:'cf3',b:1,p:2},{id:'cf4',b:1,p:2},{id:'cf5',b:1,p:2},{id:'cf6',b:1,p:2},{id:'cf7',b:1,p:1},{id:'cf8',b:1,p:1},{id:'cf10',b:1,p:2},{id:'cf11',b:1,p:2}),note:'鍛造加工（生鐵錠+煤炭）'},
   {id:'c2',cat:'加工皮革',name:'皮革+',req:R(14,28,42),lk:new Array({id:'cf3',b:1,p:2},{id:'cf6',b:1,p:1},{id:'cf7',b:1,p:2},{id:'cf9',b:1,p:2}),note:'皮革加工（皮革+單寧粉末）'},
   {id:'c3',cat:'加工木材',name:'木材+',req:R(8,16,24),lk:new Array({id:'cf4',b:1,p:2},{id:'cf5',b:1,p:2}),note:'木材加工（木材+樹液）'},
@@ -164,21 +158,21 @@ const CRAFT=[
   {id:'c12',cat:'採集耗材',name:'高級原木+',req:R(42,84,126),lk:new Array({id:'cf1',b:1,p:4}),note:'專業營火套組用（每組4個）、採集卷軸：高級原木+'},
   {id:'c13',cat:'採集耗材',name:'魔力藥草',req:R(10,10,20),lk:new Array({id:'cf2',b:5,p:10}),note:'魔法榴彈部件用（單次產出5個）'},
   {id:'c14',cat:'採集耗材',name:'峽谷的魔力石',req:R(1,1,2),lk:new Array({id:'cf2',b:5,p:1}),note:'魔法榴彈部件用（單次產出5個）'}
-];
-const CRAFT_REC=[
-  {id:'cf1',town:'堤爾克那',name:'專業營火套組',req:R(3,6,9),mats:'樹枝 ×5、高級原木+ ×4、石塊 ×10'},
-  {id:'cf2',town:'堤爾克那',name:'魔法榴彈部件',req:R(2,4,6),mats:'分解的裝備零件 ×50、鍊金術碎屑 ×50、魔力藥草 ×10、峽谷的魔力石 ×1（單次產出5個）'},
-  {id:'cf3',town:'杜巴頓',name:'新月佩劍',req:R(2,4,6),mats:'鋼錠 ×2、皮革+ ×2'},
-  {id:'cf4',town:'杜巴頓',name:'重型弩',req:R(2,4,6),mats:'木材+ ×2、鋼錠 ×2'},
-  {id:'cf5',town:'杜巴頓',name:'蓮華治癒魔杖',req:R(2,4,6),mats:'木材+ ×2、鋼錠 ×2'},
-  {id:'cf6',town:'庫漢',name:'鎖甲靴',req:R(2,4,6),mats:'鋼錠 ×2、皮革+ ×1'},
-  {id:'cf7',town:'庫漢',name:'厚皮甲靴',req:R(2,4,6),mats:'皮革+ ×2、鋼錠 ×1'},
-  {id:'cf8',town:'庫漢',name:'厚布戰鬥服鞋子',req:R(2,4,6),mats:'布料+ ×2、鋼錠 ×1'},
-  {id:'cf9',town:'艾明馬夏',name:'鱗甲靴S',req:R(2,4,6),mats:'合金鋼錠 ×3、皮革+ ×2'},
-  {id:'cf10',town:'艾明馬夏',name:'皮甲靴S',req:R(2,4,6),mats:'高級皮革 ×3、鋼錠 ×2'},
-  {id:'cf11',town:'艾明馬夏',name:'戰鬥服鞋子S',req:R(2,4,6),mats:'高級布料 ×3、鋼錠 ×2'}
-];
-const COOK=[
+);
+const CRAFT_REC=new Array(
+  {id:'cf1',town:'堤爾克那',name:'專業營火套組',req:R(3,6,9),m1:'樹枝 ×5',m2:'高級原木+ ×4',m3:'石塊 ×10',m4:'-'},
+  {id:'cf2',town:'堤爾克那',name:'魔法榴彈部件',req:R(2,4,6),m1:'分解的裝備零件 ×50',m2:'鍊金術碎屑 ×50',m3:'魔力藥草 ×10',m4:'峽谷的魔力石 ×1'},
+  {id:'cf3',town:'杜巴頓',name:'新月佩劍',req:R(2,4,6),m1:'鋼錠 ×2',m2:'皮革+ ×2',m3:'-',m4:'-'},
+  {id:'cf4',town:'杜巴頓',name:'重型弩',req:R(2,4,6),m1:'木材+ ×2',m2:'鋼錠 ×2',m3:'-',m4:'-'},
+  {id:'cf5',town:'杜巴頓',name:'蓮華治癒魔杖',req:R(2,4,6),m1:'木材+ ×2',m2:'鋼錠 ×2',m3:'-',m4:'-'},
+  {id:'cf6',town:'庫漢',name:'鎖甲靴',req:R(2,4,6),m1:'鋼錠 ×2',m2:'皮革+ ×1',m3:'-',m4:'-'},
+  {id:'cf7',town:'庫漢',name:'厚皮甲靴',req:R(2,4,6),m1:'皮革+ ×2',m2:'鋼錠 ×1',m3:'-',m4:'-'},
+  {id:'cf8',town:'庫漢',name:'厚布戰鬥服鞋子',req:R(2,4,6),m1:'布料+ ×2',m2:'鋼錠 ×1',m3:'-',m4:'-'},
+  {id:'cf9',town:'艾明馬夏',name:'鱗甲靴S',req:R(2,4,6),m1:'合金鋼錠 ×3',m2:'皮革+ ×2',m3:'-',m4:'-'},
+  {id:'cf10',town:'艾明馬夏',name:'皮甲靴S',req:R(2,4,6),m1:'高級皮革 ×3',m2:'鋼錠 ×2',m3:'-',m4:'-'},
+  {id:'cf11',town:'艾明馬夏',name:'戰鬥服鞋子S',req:R(2,4,6),m1:'高級布料 ×3',m2:'鋼錠 ×2',m3:'-',m4:'-'}
+);
+const COOK=new Array(
   {id:'k1',cat:'採集／狩獵',name:'蘋果',req:R(60,120,180),lk:new Array({id:'cr2',b:1,p:4}),note:'敲擊蘋果樹（蘋果汁用）'},
   {id:'k2',cat:'採集／狩獵',name:'肉',req:R(60,120,180),lk:new Array({id:'cr3',b:1,p:4}),note:'狩獵場刷取／商店購買（美乃滋炒肉用）'},
   {id:'k3',cat:'採集／狩獵',name:'馬鈴薯',req:R(90,180,270),lk:new Array({id:'cr4',b:1,p:4}),note:'杜巴頓採集（烤整顆馬鈴薯、採集卷軸：馬鈴薯共用）'},
@@ -186,38 +180,16 @@ const COOK=[
   {id:'k5',cat:'採集／商店',name:'高麗菜',req:R(15,30,45),lk:new Array({id:'cr3',b:1,p:1}),note:'食品店購買／鋤地 Lv.15+（美乃滋炒肉用）'},
   {id:'k6',cat:'通用採集',name:'藥草',req:R(60,120,180),lk:new Array({id:'cr2',b:1,p:2},{id:'cr4',b:1,p:2}),note:'野外拔草（蘋果汁、烤馬鈴薯共用）'},
   {id:'k7',cat:'通用採集',name:'裝水的瓶子',req:R(15,30,45),lk:new Array({id:'cr2',b:1,p:1}),note:'買空瓶至水邊取水（蘋果汁用）'},
-  {id:'k8',cat:'商店調味料',name:'糖',req:R(60,120,180),lk:new Array({id:'cr2',b:1,p:2},{id:'cr4',b:1,p:2}),note:'食品店每週限購（蘋果汁、烤馬鈴薯共用）'},
+  {id:'k8',cat:'商店調味料',name:'糖',req:R(60,120,180),lk:new Array({id:'cr2',b:1,p:2},{id:'cr4',b:1,p:2}),note:'食品店每週限購（蘋果汁、烤馬鈴薯、共用）'},
   {id:'k9',cat:'商店調味料',name:'鹽',req:R(15,30,45),lk:new Array({id:'cr1',b:1,p:1}),note:'食品店每週限購（煎蛋用）'},
   {id:'k10',cat:'加工調味料',name:'美乃滋',req:R(15,30,45),lk:new Array({id:'cr3',b:1,p:1}),note:'食材加工製作（美乃滋炒肉用）'}
-];
-const REC=[
+);
+const REC=new Array(
   {id:'cr1',town:'堤爾克那',name:'煎蛋',req:R(15,30,45),mats:'雞蛋 ×1、鹽 ×1'},
   {id:'cr2',town:'杜巴頓',name:'蘋果汁',req:R(15,30,45),mats:'蘋果 ×4、藥草 ×2、裝水的瓶子 ×1、糖 ×2'},
   {id:'cr3',town:'艾明馬夏',name:'美乃滋炒肉',req:R(15,30,45),mats:'肉 ×4、高麗菜 ×1、美乃滋 ×1'},
   {id:'cr4',town:'艾明馬夏',name:'烤整顆馬鈴薯',req:R(15,30,45),mats:'馬鈴薯 ×4、藥草 ×2、糖 ×2'}
-];
-const RAW=[
-  {id:'r1',src:'採礦(鐵)',name:'鐵礦石',req:R(120,230,340),lk:new Array({id:'c1',b:3,p:10},{id:'c4',b:3,p:10}),d:'受鋼錠、合金鋼錠扣減'},
-  {id:'r2',src:'採礦(煤)',name:'煤炭',req:R(62,119,176),lk:new Array({id:'c1',b:3,p:5},{id:'c4',b:3,p:6}),d:'受鋼錠、合金鋼錠扣減'},
-  {id:'r3',src:'採礦(銅)',name:'銅礦石',req:R(30,60,90),lk:new Array({id:'c4',b:3,p:15}),d:'受合金鋼錠扣減'},
-  {id:'r4',src:'狩獵/雜貨',name:'生皮',req:R(50,100,140),lk:new Array({id:'c2',b:3,p:10}),d:'受皮革+扣減'},
-  {id:'r5',src:'狩獵(高級)',name:'高級生皮',req:R(30,60,90),lk:new Array({id:'c5',b:3,p:15}),d:'受高級皮革扣減'},
-  {id:'r6',src:'雜貨/加工',name:'單寧粉末',req:R(46,92,132),lk:new Array({id:'c2',b:3,p:6},{id:'c5',b:3,p:8}),d:'受皮革+、高級皮革扣減'},
-  {id:'r7',src:'採集(剪毛)',name:'羊毛',req:R(40,60,80),lk:new Array({id:'c7',b:3,p:20}),d:'受布料+扣減'},
-  {id:'r8',src:'採集(高級)',name:'高級羊毛',req:R(30,60,90),lk:new Array({id:'c6',b:3,p:15}),d:'受高級布料扣減'},
-  {id:'r9',src:'伐木(原木)',name:'原木',req:R(30,60,80),lk:new Array({id:'c3',b:3,p:10}),d:'受木材+扣減'},
-  {id:'r10',src:'伐木(副產)',name:'樹液',req:R(12,24,32),lk:new Array({id:'c3',b:3,p:4}),d:'受木材+扣減'},
-  {id:'r11',src:'採集(鳥巢)',name:'雞蛋(煎蛋+美乃滋+卷軸)',req:R(60,120,180),lk:new Array({id:'cr1',b:1,p:1},{id:'k10',b:1,p:1},{id:'cr3',b:1,p:1}),d:'受煎蛋、美乃滋、美乃滋炒肉扣減'},
-  {id:'r12',src:'食品店限購',name:'食用油(做美乃滋)',req:R(15,30,45),lk:new Array({id:'k10',b:1,p:1},{id:'cr3',b:1,p:1}),d:'受美乃滋、美乃滋炒肉扣減'},
-  {id:'r13',src:'通用採集',name:'裝水的瓶子(蘋果汁)',req:R(15,30,45),lk:new Array({id:'cr2',b:1,p:1}),d:'受蘋果汁成品庫存扣減'},
-  {id:'r14',src:'通用採集',name:'藥草(蘋果汁+烤馬鈴薯)',req:R(60,120,180),lk:new Array({id:'cr2',b:1,p:2},{id:'cr4',b:1,p:2}),d:'受蘋果汁、烤整顆馬鈴薯扣減'},
-  {id:'r15',src:'採集/農田',name:'馬鈴薯(烤馬鈴薯+卷軸)',req:R(90,180,270),lk:new Array({id:'cr4',b:1,p:4}),d:'受烤整顆馬鈴薯成品庫存扣減'},
-  {id:'r16',src:'採集/商店',name:'高麗菜(美乃滋炒肉)',req:R(15,30,45),lk:new Array({id:'cr3',b:1,p:1}),d:'受美乃滋炒肉成品庫存扣減'},
-  {id:'r17',src:'雜貨/加工',name:'糖(蘋果汁+烤馬鈴薯)',req:R(60,120,180),lk:new Array({id:'cr2',b:1,p:2},{id:'cr4',b:1,p:2}),d:'受蘋果汁、烤整顆馬鈴薯扣減'},
-  {id:'r18',src:'採集/果樹',name:'蘋果(蘋果汁)',req:R(60,120,180),lk:new Array({id:'cr2',b:1,p:4}),d:'受蘋果汁成品庫存扣減'},
-  {id:'r19',src:'採集/狩獵',name:'肉(美乃滋炒肉)',req:R(60,120,180),lk:new Array({id:'cr3',b:1,p:4}),d:'受美乃滋炒肉成品庫存扣減'},
-  {id:'r20',src:'食品店限購',name:'鹽(煎蛋)',req:R(15,30,45),lk:new Array({id:'cr1',b:1,p:1}),d:'受煎蛋成品庫存扣減'}
-];
+);
 const SCR=new Array(
   {id:'s1',tw:'堤爾克那',nm:'採集卷軸：蜘蛛絲'},{id:'s2',tw:'堤爾克那',nm:'採集卷軸：羊毛'},
   {id:'s3',tw:'堤爾克那',nm:'採集卷軸：血紅藥草'},{id:'s4',tw:'堤爾克那',nm:'採集卷軸：小麥'},
@@ -235,9 +207,10 @@ const RT=new Array(
   {id:'rt3',p:'每日重置',npc:'杜加德走廊・瓦爾特',m:'用「蒸蛤蜊」換音樂盒，再換皮革 ×6',o1:'皮革 ×42 / 週',o2:'皮革 ×84 / 週',o3:'皮革 ×126 / 週'},
   {id:'rt4',p:'每日重置',npc:'杜巴頓・格莉娜 → 卡利克斯',m:'鮮奶油 ×4 換蘋果奶茶 ×1；2 杯換皮革+ ×10',o1:'皮革+ ×35 / 週',o2:'皮革+ ×70 / 週',o3:'皮革+ ×105 / 週'}
 );
-const KEY='mabi_w_final_v6';
+const KEY='mabi_w_final_v9';
 let st={c:2,t:'craft',s:{},k:{}};
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d)st={...st,...d}}catch(e){}
+if(!['craft','cook','route'].includes(st.t))st.t='craft';
 const sv=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const gs=id=>Math.max(0,parseInt(st.s[id]||0,10));
 const ch=c=>c===1?'<th class="tc cth">完成</th>':Array.from({length:c},(_,i)=>`<th class="tc cth">角色${i+1}</th>`).join('');
@@ -261,45 +234,35 @@ function render(){
     x.lk.forEach(l=>{const t=CRAFT_REC.concat(REC).find(i=>i.id===l.id);if(t)svR+=Math.floor(Math.min(t.req[ci],gs(l.id))/l.b)*l.p});
     return{br,svR,adj:Math.max(0,br-svR)};
   };
-  const rMat=(thId,tbId,arr,h3)=>{
-    document.getElementById(thId).innerHTML=`${H}<th>分類</th><th>名稱</th><th class="tr">${c}角色需求</th><th class="tc bgs">現有庫存</th><th class="tr" style="color:var(--rs)">目前尚缺</th><th>${h3}</th>`;
+  const rMat=(thId,tbId,arr,h1,h2,h3,reqLbl)=>{
+    document.getElementById(thId).innerHTML=`${H}<th>${h1}</th><th>${h2}</th><th class="tr">${reqLbl}</th><th class="tc bgs">現有庫存</th><th class="tr" style="color:var(--rs)">${c}角色尚缺</th><th>${h3}</th>`;
     document.getElementById(tbId).innerHTML=arr.map(x=>{
       const {svR,adj}=effNeed(x),s=gs(x.id),l=Math.max(0,adj-s),k=cc(x.id,c);
       const reqHtml=svR>0?`${adj} <span style="font-size:13px;color:var(--em)">(-${svR})</span>`:`${adj}`;
       return`<tr class="${k.ok?'done':''}">${k.h}<td class="nt">${x.cat}</td><td><b>${x.name}</b></td><td class="tr hl">${reqHtml}</td><td class="tc bgs ns"><input type="number" min="0" data-s="${x.id}" value="${s}"></td><td class="tr ${l>0?'lp':'lz'}">${l}</td><td class="nt">${x.note}</td></tr>`;
     }).join('');
   };
-  rMat('th-craft','tb-craft',CRAFT,'備註');
-  rMat('th-cook','tb-cook',COOK,'主要取得與用途');
-  document.getElementById('th-crec-craft').innerHTML=`${H}<th>城鎮</th><th>製作卷軸</th><th class="tr">${c}角繳交</th><th class="tc bgs">成品庫存(扣原料)</th><th>所需材料明細</th>`;
+  rMat('th-craft','tb-craft',CRAFT,'分類','材料名稱','備註',`${c}角色需求`);
+  const cookLbl=c===1?'1角(各15份)':c===2?'2角(各30份)':'3角(各45份)';
+  rMat('th-cook','tb-cook',COOK,'食材分類','食材名稱','主要取得與用途',cookLbl);
+  document.getElementById('th-crec-craft').innerHTML=`${H}<th>城鎮</th><th>製作卷軸</th><th class="tr">${c}角繳交</th><th class="tc bgs">成品庫存</th><th>材料1</th><th>材料2</th><th>材料3</th><th>材料4</th>`;
   document.getElementById('tb-crec-craft').innerHTML=CRAFT_REC.map(x=>{
     const r=x.req[ci],s=gs(x.id),k=cc(x.id,c);
-    return`<tr class="${k.ok?'done':''}">${k.h}<td>${x.town}</td><td style="font-weight:700;color:var(--ambd)">${x.name}</td><td class="tr hl">${r}</td><td class="tc bgs ns"><input type="number" min="0" data-s="${x.id}" value="${s}"></td><td><b>${x.mats}</b></td></tr>`;
+    return`<tr class="${k.ok?'done':''}">${k.h}<td>${x.town}</td><td style="font-weight:700;color:var(--ambd)">${x.name}</td><td class="tr hl">${r}</td><td class="tc bgs ns"><input type="number" min="0" data-s="${x.id}" value="${s}"></td><td><b>${x.m1}</b></td><td>${x.m2}</td><td>${x.m3}</td><td>${x.m4}</td></tr>`;
   }).join('');
-  document.getElementById('th-rec').innerHTML=`${H}<th>城鎮</th><th>料理名稱</th><th class="tr">${c}角繳交</th><th class="tc bgs">成品庫存(扣食材)</th><th>單份食材配方</th>`;
-  document.getElementById('tb-rec').innerHTML=REC.map(x=>{
-    const r=x.req[ci],s=gs(x.id),k=cc(x.id,c);
-    return`<tr class="${k.ok?'done':''}">${k.h}<td>${x.town}</td><td style="font-weight:700;color:var(--ambd)">${x.name}</td><td class="tr hl">${r}</td><td class="tc bgs ns"><input type="number" min="0" data-s="${x.id}" value="${s}"></td><td><b>${x.mats}</b></td></tr>`;
-  }).join('');
-  document.getElementById('th-raw').innerHTML=`${H}<th>原料來源</th><th>底層原料名稱</th><th class="tr">${c}角滿配</th><th class="tr" style="color:var(--ind)">換算尚需(扣成品)</th><th class="tc bgs">底層庫存</th><th class="tr" style="color:var(--rs)">最終尚缺</th><th>連動說明</th>`;
-  document.getElementById('tb-raw').innerHTML=RAW.map(x=>{
-    const br=x.req[ci];let svR=0;
-    const allItems=[].concat(CRAFT,CRAFT_REC,COOK,REC);
-    x.lk.forEach(l=>{
-      const t=allItems.find(i=>i.id===l.id);
-      if(t){
-        const subSaved=effNeed(t).svR;
-        const effectiveStock=Math.min(t.req[ci],gs(l.id)+subSaved);
-        svR+=Math.floor(effectiveStock/l.b)*l.p;
-      }
-    });
-    const adj=Math.max(0,br-svR),rs=gs(x.id),fl=Math.max(0,adj-rs),k=cc(x.id,c);
-    return`<tr class="${k.ok?'done':''}">${k.h}<td class="nt">${x.src}</td><td><b>${x.name}</b></td><td class="tr">${br}</td><td class="tr" style="font-weight:700;color:var(--ind)">${adj}${svR>0?` <span style="font-size:13px;color:var(--em)">(-${svR})</span>`:''}</td><td class="tc bgs ns"><input type="number" min="0" data-s="${x.id}" value="${rs}"></td><td class="tr ${fl>0?'lp':'lz'}">${fl}</td><td class="nt">${x.d}</td></tr>`;
-  }).join('');
-  document.getElementById('th-scr').innerHTML=`${H}<th>對應城鎮</th><th>卷軸名稱</th><th class="tr">${cl}採集總數</th>`;
+  const renderRec=(thId,tbId)=>{
+    document.getElementById(thId).innerHTML=`${H}<th>城鎮</th><th>料理名稱</th><th class="tr">${c}角繳交</th><th class="tc bgs">成品庫存</th><th>單份食材配方</th>`;
+    document.getElementById(tbId).innerHTML=REC.map(x=>{
+      const r=x.req[ci],s=gs(x.id),k=cc(x.id,c);
+      return`<tr class="${k.ok?'done':''}">${k.h}<td>${x.town}</td><td style="font-weight:700;color:var(--ambd)">${x.name}</td><td class="tr hl">${r}</td><td class="tc bgs ns"><input type="number" min="0" data-s="${x.id}" value="${s}"></td><td><b>${x.mats}</b></td></tr>`;
+    }).join('');
+  };
+  renderRec('th-rec-1','tb-rec-1');
+  renderRec('th-rec-2','tb-rec-2');
+  document.getElementById('th-scr').innerHTML=`${H}<th>對應城鎮</th><th>卷軸名稱</th><th class="tr">單張採集數量</th><th class="tr">${cl}採集總數</th>`;
   document.getElementById('tb-scr').innerHTML=SCR.map(x=>{
     const k=cc(x.id,c);
-    return`<tr class="${k.ok?'done':''}">${k.h}<td>${x.tw}</td><td><b>${x.nm}</b></td><td class="tr hl">${30*c}</td></tr>`;
+    return`<tr class="${k.ok?'done':''}">${k.h}<td>${x.tw}</td><td><b>${x.nm}</b></td><td class="tr nt">30</td><td class="tr hl">${30*c}</td></tr>`;
   }).join('');
   document.getElementById('th-rt').innerHTML=`${H}<th>刷新週期</th><th>兌換地點 / NPC</th><th>兌換條件</th><th style="color:var(--ambd)">單角獲得材料</th><th style="color:var(--ind)">2角色每週總產出</th><th style="color:var(--em)">3角色每週總產出</th>`;
   document.getElementById('tb-rt').innerHTML=RT.map(x=>{
@@ -324,5 +287,4 @@ document.querySelector(`.tab-btn[data-tab="${st.t}"]`)?.click();
 </script>
 </body>
 </html>
-
 
