@@ -88,7 +88,7 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--em);cursor:pointe
     </div>
     <nav>
       <button data-tab="craft" class="tab-btn active"><span>⚔️ 製作卷軸材料總表</span><span class="tab-badge">14</span></button>
-      <button data-tab="equip" class="tab-btn"><span>🛡️ 製作裝備清單</span><span class="tab-badge">13</span></button>
+      <button data-tab="equip" class="tab-btn"><span>🛡️ 製作裝備清單</span><span class="tab-badge">11</span></button>
       <button data-tab="cook" class="tab-btn"><span>🍳 料理卷軸食材總表</span><span class="tab-badge">14</span></button>
       <button data-tab="raw" class="tab-btn"><span>⛏️ 底層原料拆解</span><span class="tab-badge">22</span></button>
       <button data-tab="scrolls" class="tab-btn"><span>📜 18項採集卷軸清單</span><span class="tab-badge">18</span></button>
@@ -121,7 +121,7 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--em);cursor:pointe
       <div class="tcard"><table><thead><tr id="th-craft"></tr></thead><tbody id="tb-craft"></tbody></table></div>
     </section>
     <section id="tab-equip" class="tab-panel">
-      <div class="icard"><div><h2>每週製作裝備與道具清單</h2><p>彙整自製作卷軸材料總表主要用途項目。</p></div></div>
+      <div class="icard"><div><h2>每週製作裝備與道具清單（繳交數量總表）</h2><p>依角色數自動計算總繳交數量。</p></div></div>
       <div class="tcard"><table><thead><tr id="th-equip"></tr></thead><tbody id="tb-equip"></tbody></table></div>
     </section>
     <section id="tab-cook" class="tab-panel">
@@ -131,11 +131,11 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--em);cursor:pointe
       <div class="tcard"><table><thead><tr id="th-rec"></tr></thead><tbody id="tb-rec"></tbody></table></div>
     </section>
     <section id="tab-raw" class="tab-panel">
-      <div class="icard"><div><h2>底層採集與商店原料拆解表</h2><p>依加工產出比例精算，自動扣減製作材料與料理成品庫存。</p></div></div>
+      <div class="icard"><div><h2>底層採集與商店原料拆解表</h2><p>依加工產出比例精算，自動扣減製作材料、料理成品與採集卷軸。</p></div></div>
       <div class="tcard"><table><thead><tr id="th-raw"></tr></thead><tbody id="tb-raw"></tbody></table></div>
     </section>
     <section id="tab-scrolls" class="tab-panel">
-      <div class="icard"><div><h2>採集／採礦卷軸清單與採集總數統計（18項）</h2><p>每角買滿 3 張：單角 30 / 2角 60 / 3角 90。</p></div></div>
+      <div class="icard"><div><h2>採集／採礦卷軸清單與採集總數統計（18項）</h2><p>勾選完成之卷軸將自動扣減底層原料與材料表尚缺數量（每角 30 個）。</p></div></div>
       <div class="tcard"><table><thead><tr id="th-scr"></tr></thead><tbody id="tb-scr"></tbody></table></div>
     </section>
     <section id="tab-route" class="tab-panel">
@@ -145,7 +145,7 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--em);cursor:pointe
   </main>
 </div>
 <script>
-const p3 = s => s.split('/').map(Number);
+const p3=s=>s.split('/').map(Number);
 const CRAFT=[
   {id:'c1',cat:'加工金屬',name:'鋼錠',req:p3('84/168/252'),note:'厚皮甲靴、厚布戰鬥服鞋子、鎖甲靴、新月佩劍、重型弩、蓮華治癒魔杖、皮甲靴S、戰鬥服鞋子S'},
   {id:'c2',cat:'加工皮革',name:'皮革+',req:p3('42/84/126'),note:'厚皮甲靴、鎖甲靴、新月佩劍、鱗甲靴S'},
@@ -163,17 +163,17 @@ const CRAFT=[
   {id:'c14',cat:'副本/煉金',name:'峽谷的魔力石',req:p3('6/12/18'),note:'魔法榴彈部件（每角需30個，每5個需1個）'}
 ];
 const EQUIP=[
-  {id:'e1',cat:'防具製作',name:'厚皮甲靴 x6',town:'—',mats:'皮革+ 2個、鋼錠 1個（單角需 6 雙）'},
-  {id:'e2',cat:'防具製作',name:'厚布戰鬥服鞋子 x6',town:'庫漢',mats:'布料+ 2個、鋼錠 1個（單角需 6 雙）'},
-  {id:'e3',cat:'防具製作',name:'鎖甲靴 x6',town:'—',mats:'鋼錠 2個、皮革+ 1個（單角需 6 雙）'},
-  {id:'e4',cat:'手工藝製作',name:'魔法榴彈部件 x30',town:'—',mats:'魔力藥草 2個、峽谷魔力石 0.2個（單角需 30 個）'},
-  {id:'e5',cat:'營火製作',name:'專業營火套組 x9',town:'堤爾克那',mats:'樹枝 5個、高級原木+ 4個、石塊 10個（單角需 9 組）'},
-  {id:'e6',cat:'武器製作',name:'新月佩劍 x6',town:'—',mats:'鋼錠 2個、皮革+ 2個（單角需 6 把）'},
-  {id:'e7',cat:'武器製作',name:'重型弩 x6',town:'—',mats:'木材+ 2個、鋼錠 2個（單角需 6 把）'},
-  {id:'e8',cat:'武器製作',name:'蓮華治癒魔杖 x6',town:'—',mats:'木材+ 2個、鋼錠 2個（單角需 6 把）'},
-  {id:'e9',cat:'防具製作',name:'鱗甲靴 S x6',town:'艾明馬夏',mats:'合金鋼錠 3個、皮革+ 2個（單角需 6 雙）'},
-  {id:'e10',cat:'防具製作',name:'皮甲靴 S x6',town:'艾明馬夏',mats:'高級皮革 3個、鋼錠 2個（單角需 6 雙）'},
-  {id:'e11',cat:'防具製作',name:'戰鬥服鞋子 S x6',town:'艾明馬夏',mats:'高級布料 3個、鋼錠 2個（單角需 6 雙）'}
+  {id:'e1',cat:'防具製作',name:'厚皮甲靴 x6',cnt:6,town:'—',mats:'皮革+ 2個、鋼錠 1個（單角需 6 雙）'},
+  {id:'e2',cat:'防具製作',name:'厚布戰鬥服鞋子 x6',cnt:6,town:'庫漢',mats:'布料+ 2個、鋼錠 1個（單角需 6 雙）'},
+  {id:'e3',cat:'防具製作',name:'鎖甲靴 x6',cnt:6,town:'—',mats:'鋼錠 2個、皮革+ 1個（單角需 6 雙）'},
+  {id:'e4',cat:'手工藝製作',name:'魔法榴彈部件 x30',cnt:30,town:'—',mats:'魔力藥草 2個、峽谷魔力石 0.2個（單角需 30 個）'},
+  {id:'e5',cat:'營火製作',name:'專業營火套組 x9',cnt:9,town:'堤爾克那',mats:'樹枝 5個、高級原木+ 4個、石塊 10個（單角需 9 組）'},
+  {id:'e6',cat:'武器製作',name:'新月佩劍 x6',cnt:6,town:'—',mats:'鋼錠 2個、皮革+ 2個（單角需 6 把）'},
+  {id:'e7',cat:'武器製作',name:'重型弩 x6',cnt:6,town:'—',mats:'木材+ 2個、鋼錠 2個（單角需 6 把）'},
+  {id:'e8',cat:'武器製作',name:'蓮華治癒魔杖 x6',cnt:6,town:'—',mats:'木材+ 2個、鋼錠 2個（單角需 6 把）'},
+  {id:'e9',cat:'防具製作',name:'鱗甲靴 S x6',cnt:6,town:'艾明馬夏',mats:'合金鋼錠 3個、皮革+ 2個（單角需 6 雙）'},
+  {id:'e10',cat:'防具製作',name:'皮甲靴 S x6',cnt:6,town:'艾明馬夏',mats:'高級皮革 3個、鋼錠 2個（單角需 6 雙）'},
+  {id:'e11',cat:'防具製作',name:'戰鬥服鞋子 S x6',cnt:6,town:'艾明馬夏',mats:'高級布料 3個、鋼錠 2個（單角需 6 雙）'}
 ];
 const COOK=[
   {id:'k1',cat:'採集／狩獵',name:'蘋果',req:p3('60/120/180'),note:'料理卷軸 60（蘋果汁）'},
@@ -221,15 +221,10 @@ const RAW=[
   {id:'r22',src:'雜貨/加工',name:'糖(鮮奶油)',req:p3('20/40/60'),lk:[{id:'rc3',b:3,p:2}],d:'受鮮奶油成品庫存扣減'}
 ];
 const SCR=[
-  ['s1','堤爾克那','採集卷軸：蜘蛛絲'],['s2','堤爾克那','採集卷軸：羊毛'],
-  ['s3','堤爾克那','採集卷軸：血紅藥草'],['s4','堤爾克那','採集卷軸：小麥'],
-  ['s5','堤爾克那','採集卷軸：馬鈴薯'],['s6','杜巴頓','採集卷軸：咻咻蘑菇'],
-  ['s7','杜巴頓','採集卷軸：牛奶'],['s8','杜巴頓','採礦卷軸：鐵礦石'],
-  ['s9','杜巴頓','採集卷軸：玉米'],['s10','杜巴頓','採集卷軸：洋蔥'],
-  ['s11','庫漢','採集卷軸：箭花'],['s12','庫漢','採集卷軸：雞蛋'],
-  ['s13','庫漢','採集卷軸：高級原木+'],['s14','庫漢','採集卷軸：貝類'],
-  ['s15','艾明馬夏','採集卷軸：稻米'],['s16','艾明馬夏','採集卷軸：南瓜'],
-  ['s17','艾明馬夏','採集卷軸：黃豆'],['s18','艾明馬夏','採集卷軸：防風草']
+  ['s1','堤爾克那','採集卷軸：蜘蛛絲'],['s2','堤爾克那','採集卷軸：羊毛'],['s3','堤爾克那','採集卷軸：血紅藥草'],['s4','堤爾克那','採集卷軸：小麥'],['s5','堤爾克那','採集卷軸：馬鈴薯'],
+  ['s6','杜巴頓','採集卷軸：咻咻蘑菇'],['s7','杜巴頓','採集卷軸：牛奶'],['s8','杜巴頓','採礦卷軸：鐵礦石'],['s9','杜巴頓','採集卷軸：玉米'],['s10','杜巴頓','採集卷軸：洋蔥'],
+  ['s11','庫漢','採集卷軸：箭花'],['s12','庫漢','採集卷軸：雞蛋'],['s13','庫漢','採集卷軸：高級原木+'],['s14','庫漢','採集卷軸：貝類'],
+  ['s15','艾明馬夏','採集卷軸：稻米'],['s16','艾明馬夏','採集卷軸：南瓜'],['s17','艾明馬夏','採集卷軸：黃豆'],['s18','艾明馬夏','採集卷軸：防風草']
 ];
 const RT=[
   {id:'rt1',p:'每週必買',npc:'各大城鎮雜貨店',m:'每週向雜貨店買滿「生皮」（單角限購 60 張）',o2:'生皮 ×120 張 / 週',o3:'生皮 ×180 張 / 週'},
@@ -242,27 +237,14 @@ const RT=[
   {id:'rt9',p:'每日兌換',npc:'杜加德走廊 — 艾爾文',m:'1 炒蔬菜 → 4 高級木材（每日 2 次）',o2:'高級木材 ×112 個 / 週',o3:'高級木材 ×168 個 / 週'},
   {id:'rt10',p:'每日兌換',npc:'堤爾克那 — 佛格斯',m:'2 鋼錠 → 1 合金鋼錠（每日 4 次）',o2:'合金鋼錠 ×56 個 / 週',o3:'合金鋼錠 ×84 個 / 週'}
 ];
-const KEY='mabi_w_final_v4';
+const KEY='mabi_w_final_v7';
 let st={c:2,t:'craft',s:{},k:{}};
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d)st={...st,...d}}catch(e){}
 const sv=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const gs=id=>Math.max(0,parseInt(st.s[id]||0,10));
-const scGain=(scId,c)=>{
-  if(!scId)return 0;
-  let cnt=0;
-  for(let i=1;i<=c;i++)if(st.k[`${scId}_c${i}`])cnt++;
-  return cnt*30;
-};
+const scGain=(scId,c)=>{if(!scId)return 0;let cnt=0;for(let i=1;i<=c;i++)if(st.k[`${scId}_c${i}`])cnt++;return cnt*30};
 const ch=c=>c===1?'<th class="tc cth">完成</th>':Array.from({length:c},(_,i)=>`<th class="tc cth">角色${i+1}</th>`).join('');
-const cc=(id,c)=>{
-  let ok=true,h='';
-  for(let i=1;i<=c;i++){
-    const k=`${id}_c${i}`,v=!!st.k[k];
-    if(!v)ok=false;
-    h+=`<td class="tc ns"><input type="checkbox" data-k="${k}" ${v?'checked':''}></td>`;
-  }
-  return{h,ok};
-};
+const cc=(id,c)=>{let ok=true,h='';for(let i=1;i<=c;i++){const k=`${id}_c${i}`,v=!!st.k[k];if(!v)ok=false;h+=`<td class="tc ns"><input type="checkbox" data-k="${k}" ${v?'checked':''}></td>`}return{h,ok}};
 function render(){
   const c=st.c,ci=c-1,cl=c===1?'單角':`${c}角`,H=ch(c);
   document.getElementById('s-char').textContent=`${c} 角色`;
@@ -277,10 +259,10 @@ function render(){
   };
   rMat('th-craft','tb-craft',CRAFT,'主要用途 / 備註');
   rMat('th-cook','tb-cook',COOK,'取得來源 / 用途明細');
-  document.getElementById('th-equip').innerHTML=`${H}<th>分類</th><th>裝備／道具名稱</th><th>對應城鎮</th><th>所需製作材料</th>`;
+  document.getElementById('th-equip').innerHTML=`${H}<th>分類</th><th>裝備／道具名稱（單角）</th><th class="tr">${c}角色總繳交</th><th>對應城鎮</th><th>所需製作材料</th>`;
   document.getElementById('tb-equip').innerHTML=EQUIP.map(x=>{
     const k=cc(x.id,c);
-    return`<tr class="${k.ok?'done':''}">${k.h}<td class="nt">${x.cat}</td><td><b>${x.name}</b></td><td>${x.town}</td><td class="nt">${x.mats}</td></tr>`;
+    return`<tr class="${k.ok?'done':''}">${k.h}<td class="nt">${x.cat}</td><td><b>${x.name}</b></td><td class="tr hl">${x.cnt*c}</td><td>${x.town}</td><td class="nt">${x.mats}</td></tr>`;
   }).join('');
   document.getElementById('th-rec').innerHTML=`${H}<th>料理成品</th><th class="tr">${c}角每週需求</th><th class="tc bgs">成品現有庫存</th><th>單次製作所需食材</th><th>對應 NPC 兌換用途</th>`;
   document.getElementById('tb-rec').innerHTML=REC.map(x=>{
@@ -321,4 +303,4 @@ render();
 document.querySelector(`.tab-btn[data-tab="${st.t}"]`)?.click();
 </script>
 </body>
-</html>
+</html>  
